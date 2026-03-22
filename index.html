@@ -1,0 +1,2721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mission Control — AI Study Resources</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#090c10;--bg2:#0d1117;--bg3:#111820;--bg4:#151e28;--panel:#0f1822;
+  --border:rgba(55,138,221,0.15);--border2:rgba(55,138,221,0.3);--border3:rgba(55,138,221,0.5);
+  --accent:#378ADD;--accent2:#5fa8f5;--accent-dim:rgba(55,138,221,0.08);--accent-glow:rgba(55,138,221,0.18);
+  --ai:#1D9E75;--ai2:#2dcf97;--ai-dim:rgba(29,158,117,0.1);--ai-glow:rgba(29,158,117,0.2);
+  --star:#EF9F27;--danger:#E24B4A;--text:#c8d8ec;--text2:#7a95b0;--text3:#3d5570;
+  --mono:'Share Tech Mono',monospace;--sans:'Syne',sans-serif;
+}
+html{font-size:14px;}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;overflow-x:hidden;cursor:crosshair;}
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 3px,rgba(0,0,0,0.07) 3px,rgba(0,0,0,0.07) 4px);pointer-events:none;z-index:9999;}
+body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(55,138,221,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(55,138,221,0.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0;}
+
+/* VIEWS */
+.view{display:none;}
+.view.active{display:flex;flex-direction:column;min-height:100vh;}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:200;background:rgba(9,12,16,0.97);border-bottom:1px solid var(--border2);backdrop-filter:blur(12px);padding:0 2rem;}
+.header-inner{max-width:1400px;margin:0 auto;height:56px;display:flex;align-items:center;gap:14px;}
+.logo{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:0.12em;display:flex;align-items:center;gap:10px;margin-right:auto;flex-shrink:0;cursor:crosshair;}
+.logo-bracket{color:var(--text3);font-size:18px;line-height:1;}
+.logo-text{letter-spacing:0.15em;}
+.logo-sub{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:0.1em;display:block;margin-top:1px;}
+.blink{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:4px;animation:blink 1.4s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+.header-stats{display:flex;gap:18px;align-items:center;}
+.hstat{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:0.08em;display:flex;flex-direction:column;align-items:flex-end;}
+.hstat strong{font-size:15px;color:var(--accent2);font-family:var(--mono);}
+.hstat-div{width:1px;height:28px;background:var(--border);}
+.btn-aitog{padding:7px 14px;background:var(--ai-dim);border:1px solid var(--ai);border-radius:4px;color:var(--ai2);font-family:var(--mono);font-size:10px;letter-spacing:0.1em;cursor:crosshair;text-transform:uppercase;transition:all 0.15s;white-space:nowrap;display:flex;align-items:center;gap:6px;}
+.btn-aitog:hover{background:rgba(29,158,117,0.18);box-shadow:0 0 12px var(--ai-glow);}
+.ai-dot{width:6px;height:6px;border-radius:50%;background:var(--ai2);animation:blink 2s ease-in-out infinite;}
+.btn-back{padding:7px 14px;background:var(--accent-dim);border:1px solid var(--border2);border-radius:4px;color:var(--accent2);font-family:var(--mono);font-size:10px;letter-spacing:0.1em;cursor:crosshair;text-transform:uppercase;transition:all 0.15s;display:flex;align-items:center;gap:6px;white-space:nowrap;}
+.btn-back:hover{background:rgba(55,138,221,0.18);border-color:var(--accent);}
+.breadcrumb{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;flex:1;min-width:0;overflow:hidden;}
+.bc-sep{color:var(--text3);opacity:0.5;}
+.bc-item{cursor:pointer;transition:color 0.12s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bc-item:hover{color:var(--accent2);}
+.bc-item.current{color:var(--text2);}
+
+/* BODY SPLIT */
+.body-split{display:flex;flex:1;max-width:1400px;margin:0 auto;width:100%;position:relative;z-index:1;}
+.main-content{flex:1;min-width:0;padding:1.5rem 2rem 4rem;}
+
+/* HOME TOOLBAR */
+.toolbar{display:flex;gap:10px;margin-bottom:1.25rem;flex-wrap:wrap;align-items:center;}
+.search-wrap{flex:1;min-width:180px;max-width:320px;position:relative;}
+.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:13px;height:13px;color:var(--text3);pointer-events:none;}
+#search{width:100%;padding:9px 12px 9px 32px;background:var(--panel);border:1px solid var(--border2);border-radius:4px;color:var(--text);font-family:var(--mono);font-size:12px;letter-spacing:0.04em;outline:none;transition:border-color 0.2s,box-shadow 0.2s;}
+#search::placeholder{color:var(--text3);}
+#search:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow);}
+.btn-primary{padding:9px 16px;background:var(--accent-dim);border:1px solid var(--border3);border-radius:4px;color:var(--accent2);font-family:var(--mono);font-size:11px;letter-spacing:0.1em;cursor:crosshair;transition:background 0.15s,box-shadow 0.15s;white-space:nowrap;text-transform:uppercase;}
+.btn-primary:hover{background:rgba(55,138,221,0.18);box-shadow:0 0 12px var(--accent-glow);}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.5rem;align-items:center;}
+.filter-label{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:0.12em;text-transform:uppercase;margin-right:4px;}
+.chip{padding:4px 12px;border-radius:2px;border:1px solid var(--border);background:transparent;color:var(--text3);font-family:var(--mono);font-size:10px;letter-spacing:0.08em;cursor:crosshair;text-transform:uppercase;transition:all 0.15s;}
+.chip:hover{border-color:var(--border2);color:var(--text2);}
+.chip.active{background:var(--accent-dim);border-color:var(--accent);color:var(--accent2);box-shadow:0 0 8px var(--accent-glow);}
+
+.section-head{display:flex;align-items:center;gap:12px;margin-bottom:1rem;}
+.section-head-line{flex:1;height:1px;background:linear-gradient(90deg,var(--border2),transparent);}
+.section-head-label{font-family:var(--mono);font-size:9px;letter-spacing:0.14em;color:var(--text3);text-transform:uppercase;}
+
+/* HOME CARDS */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:10px;position:relative;transition:border-color 0.2s,box-shadow 0.2s,transform 0.18s;animation:cardIn 0.3s ease both;overflow:hidden;cursor:pointer;}
+@keyframes cardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.card::before{content:'';position:absolute;top:0;left:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0;transition:opacity 0.2s;}
+.card:hover{border-color:var(--border3);box-shadow:0 0 28px rgba(55,138,221,0.12);transform:translateY(-2px);}
+.card:hover::before{opacity:1;}
+.card.important{border-left:2px solid var(--star);}
+.card-top{display:flex;align-items:flex-start;gap:10px;}
+.fav-wrap{width:22px;height:22px;border-radius:3px;flex-shrink:0;margin-top:1px;background:var(--bg4);border:1px solid var(--border);overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.fav-wrap img{width:16px;height:16px;object-fit:contain;}
+.fav-fb{font-family:var(--mono);font-size:8px;color:var(--accent);}
+.card-title{font-family:var(--sans);font-size:15px;font-weight:700;color:var(--text);flex:1;line-height:1.3;letter-spacing:0.02em;}
+.star-btn{background:none;border:none;cursor:crosshair;font-size:13px;padding:0;color:var(--text3);transition:color 0.15s,text-shadow 0.15s;flex-shrink:0;}
+.star-btn.on{color:var(--star);text-shadow:0 0 8px rgba(239,159,39,0.6);}
+.star-btn:hover{color:var(--star);}
+.card-url{font-family:var(--mono);font-size:10px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.card-summary{font-family:var(--sans);font-size:12px;color:var(--text2);line-height:1.5;border-left:2px solid var(--ai);padding-left:8px;}
+.card-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.cat-badge{font-family:var(--mono);font-size:9px;padding:3px 8px;border-radius:2px;border:1px solid var(--border2);background:var(--accent-dim);color:var(--accent2);letter-spacing:0.1em;text-transform:uppercase;}
+.tag-pill{font-family:var(--mono);font-size:9px;padding:2px 7px;border-radius:2px;border:1px solid var(--border);color:var(--text3);}
+.card-index{position:absolute;top:10px;right:12px;font-family:var(--mono);font-size:9px;color:var(--text3);pointer-events:none;}
+.card-actions{display:flex;gap:6px;}
+.btn-explore{flex:1;padding:7px 10px;background:var(--accent-dim);border:1px solid var(--border3);border-radius:3px;color:var(--accent2);font-family:var(--mono);font-size:10px;letter-spacing:0.08em;cursor:crosshair;text-transform:uppercase;transition:all 0.15s;text-align:center;}
+.btn-explore:hover{background:rgba(55,138,221,0.22);box-shadow:0 0 12px var(--accent-glow);}
+.btn-open{flex:1;padding:7px 10px;background:transparent;border:1px solid var(--border2);border-radius:3px;color:var(--text2);font-family:var(--mono);font-size:10px;letter-spacing:0.08em;cursor:crosshair;text-transform:uppercase;transition:all 0.15s;text-align:center;text-decoration:none;display:block;}
+.btn-open:hover{background:var(--accent-dim);border-color:var(--accent);color:var(--accent2);}
+.btn-ai-card{padding:7px 10px;background:transparent;border:1px solid var(--border);border-radius:3px;color:var(--text3);font-family:var(--mono);font-size:10px;cursor:crosshair;transition:all 0.15s;}
+.btn-ai-card:hover{border-color:var(--ai);color:var(--ai2);background:var(--ai-dim);}
+.btn-del{padding:7px 10px;background:transparent;border:1px solid var(--border);border-radius:3px;color:var(--text3);font-family:var(--mono);font-size:10px;cursor:crosshair;transition:all 0.15s;}
+.btn-del:hover{border-color:var(--danger);color:var(--danger);background:rgba(226,75,74,0.08);}
+.empty{grid-column:1/-1;text-align:center;padding:4rem 1rem;color:var(--text3);font-family:var(--mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;}
+.empty-icon{font-size:2rem;display:block;margin-bottom:12px;opacity:0.3;}
+
+/* EXAM VIEW */
+.exam-scroll{flex:1;min-width:0;overflow-y:auto;}
+.exam-hero{padding:2rem 2rem 1.5rem;max-width:1200px;margin:0 auto;}
+.exam-hero-top{display:flex;align-items:flex-start;gap:20px;margin-bottom:1.5rem;flex-wrap:wrap;}
+.exam-icon-big{width:60px;height:60px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:0.04em;flex-shrink:0;}
+.exam-hero-title{font-family:var(--sans);font-size:30px;font-weight:700;color:var(--text);letter-spacing:0.02em;line-height:1.1;margin-bottom:4px;}
+.exam-hero-full{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;}
+.exam-hero-summary{font-family:var(--sans);font-size:13px;color:var(--text2);line-height:1.65;max-width:640px;}
+.exam-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;}
+.exam-pill{font-family:var(--mono);font-size:9px;padding:4px 10px;border-radius:2px;letter-spacing:0.1em;text-transform:uppercase;}
+.pill-blue{border:1px solid var(--border2);background:var(--accent-dim);color:var(--accent2);}
+.pill-green{border:1px solid rgba(29,158,117,0.35);background:var(--ai-dim);color:var(--ai2);}
+.pill-amber{border:1px solid rgba(239,159,39,0.35);background:rgba(239,159,39,0.08);color:#EF9F27;}
+.pill-red{border:1px solid rgba(226,75,74,0.35);background:rgba(226,75,74,0.08);color:#E24B4A;}
+.exam-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;max-width:1200px;margin:0 2rem 1.5rem;}
+.estat{background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:14px 16px;}
+.estat-label{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px;}
+.estat-val{font-family:var(--mono);font-size:20px;margin-bottom:2px;}
+.estat-sub{font-family:var(--mono);font-size:9px;color:var(--text3);}
+.subjects-wrap{max-width:1200px;margin:0 auto;padding:0 2rem 4rem;}
+.subjects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;}
+.subj-card{background:var(--panel);border:1px solid var(--border);border-radius:6px;overflow:hidden;animation:cardIn 0.35s ease both;transition:border-color 0.2s,box-shadow 0.2s,transform 0.18s;cursor:pointer;}
+.subj-card:hover{border-color:var(--border3);box-shadow:0 0 24px rgba(55,138,221,0.1);transform:translateY(-2px);}
+.subj-header{padding:14px 16px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;}
+.subj-icon{width:34px;height:34px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.subj-name{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--text);line-height:1.25;}
+.subj-marks{font-family:var(--mono);font-size:9px;color:var(--text3);margin-top:3px;letter-spacing:0.06em;}
+.subj-body{padding:12px 16px 10px;}
+.topic-list{list-style:none;display:flex;flex-direction:column;}
+.topic-item{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(55,138,221,0.05);font-family:var(--sans);font-size:12px;color:var(--text2);line-height:1.35;}
+.topic-item:last-child{border-bottom:none;}
+.tdot{width:5px;height:5px;border-radius:50%;flex-shrink:0;}
+.tw-high .tdot{background:var(--danger);}
+.tw-med  .tdot{background:var(--star);}
+.tw-low  .tdot{background:var(--ai);}
+.twbadge{font-family:var(--mono);font-size:8px;margin-left:auto;padding:2px 6px;border-radius:2px;flex-shrink:0;white-space:nowrap;}
+.tw-high .twbadge{color:var(--danger);background:rgba(226,75,74,0.1);border:1px solid rgba(226,75,74,0.2);}
+.tw-med  .twbadge{color:var(--star);background:rgba(239,159,39,0.1);border:1px solid rgba(239,159,39,0.2);}
+.tw-low  .twbadge{color:var(--ai2);background:var(--ai-dim);border:1px solid rgba(29,158,117,0.2);}
+.subj-footer{padding:10px 16px 14px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.subj-footer-hint{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:0.06em;}
+.btn-subj-open{padding:5px 12px;background:var(--accent-dim);border:1px solid var(--border2);border-radius:3px;color:var(--accent2);font-family:var(--mono);font-size:9px;letter-spacing:0.08em;text-transform:uppercase;cursor:crosshair;transition:all 0.15s;}
+.btn-subj-open:hover{background:rgba(55,138,221,0.2);border-color:var(--accent);box-shadow:0 0 8px var(--accent-glow);}
+.wt-legend{display:flex;gap:12px;align-items:center;flex-shrink:0;}
+.wl{display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:0.06em;}
+.wldot{width:6px;height:6px;border-radius:50%;}
+
+/* ═══════════════════════════════
+   SUBJECT RESOURCE VIEW (VIEW 3)
+═══════════════════════════════ */
+.subj-res-scroll{flex:1;min-width:0;overflow-y:auto;}
+.subj-res-hero{padding:2rem 2rem 1.5rem;max-width:1200px;margin:0 auto;display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap;}
+.subj-res-icon{width:52px;height:52px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.subj-res-title{font-family:var(--sans);font-size:24px;font-weight:700;color:var(--text);letter-spacing:0.02em;line-height:1.2;margin-bottom:3px;}
+.subj-res-exam{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px;}
+.subj-res-marks{display:inline-block;font-family:var(--mono);font-size:9px;padding:3px 10px;border-radius:2px;border:1px solid var(--border2);background:var(--accent-dim);color:var(--accent2);letter-spacing:0.08em;text-transform:uppercase;}
+
+/* SECTION TABS */
+.res-tabs{display:flex;gap:0;border-bottom:1px solid var(--border2);max-width:1200px;margin:0 auto;padding:0 2rem;}
+.res-tab{padding:10px 20px;font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);background:none;border:none;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:crosshair;transition:all 0.15s;display:flex;align-items:center;gap:7px;}
+.res-tab:hover{color:var(--text2);}
+.res-tab.active{color:var(--accent2);border-bottom-color:var(--accent);}
+.res-tab .tab-count{font-family:var(--mono);font-size:8px;padding:1px 5px;border-radius:2px;background:var(--accent-dim);color:var(--accent2);border:1px solid var(--border2);}
+.res-tab.yt.active{color:#ff4c4c;border-bottom-color:#ff4c4c;}
+.res-tab.yt .tab-count{background:rgba(255,76,76,0.1);color:#ff4c4c;border-color:rgba(255,76,76,0.3);}
+.res-tab.pyq.active{color:var(--star);border-bottom-color:var(--star);}
+.res-tab.pyq .tab-count{background:rgba(239,159,39,0.1);color:var(--star);border-color:rgba(239,159,39,0.3);}
+
+.res-pane{display:none;max-width:1200px;margin:0 auto;padding:1.5rem 2rem 4rem;}
+.res-pane.active{display:block;}
+
+/* CHAPTER ACCORDION */
+.chapter-list{display:flex;flex-direction:column;gap:10px;}
+.chapter-block{background:var(--panel);border:1px solid var(--border);border-radius:6px;overflow:hidden;animation:cardIn 0.3s ease both;transition:border-color 0.2s;}
+.chapter-block:hover{border-color:var(--border2);}
+.chapter-block.ch-starred{border-left:2px solid var(--star);}
+.chapter-head{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;transition:background 0.15s;}
+.chapter-head:hover{background:rgba(55,138,221,0.04);}
+.chapter-num{font-family:var(--mono);font-size:9px;color:var(--text3);width:28px;flex-shrink:0;letter-spacing:0.06em;}
+.chapter-name{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--text);flex:1;line-height:1.3;}
+.chapter-tag{font-family:var(--mono);font-size:8px;padding:2px 8px;border-radius:2px;flex-shrink:0;}
+.ctag-high{background:rgba(226,75,74,0.1);border:1px solid rgba(226,75,74,0.2);color:var(--danger);}
+.ctag-med{background:rgba(239,159,39,0.1);border:1px solid rgba(239,159,39,0.2);color:var(--star);}
+.ctag-low{background:var(--ai-dim);border:1px solid rgba(29,158,117,0.2);color:var(--ai2);}
+.ch-star-btn{background:none;border:none;cursor:crosshair;font-size:14px;padding:2px 4px;color:var(--text3);transition:color 0.15s,text-shadow 0.15s;flex-shrink:0;line-height:1;}
+.ch-star-btn:hover{color:var(--star);}
+.ch-star-btn.on{color:var(--star);text-shadow:0 0 8px rgba(239,159,39,0.5);}
+.chapter-arrow{font-family:var(--mono);font-size:11px;color:var(--text3);transition:transform 0.2s;flex-shrink:0;}
+.chapter-block.open .chapter-arrow{transform:rotate(90deg);}
+.chapter-body{display:none;border-top:1px solid var(--border);padding:14px 16px 16px;}
+.chapter-block.open .chapter-body{display:block;}
+
+/* Chapter filter bar */
+.ch-filter-bar{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
+.ch-filter-label{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;}
+.ch-filter-chip{padding:3px 10px;border-radius:2px;border:1px solid var(--border);background:transparent;color:var(--text3);font-family:var(--mono);font-size:9px;letter-spacing:0.08em;cursor:crosshair;text-transform:uppercase;transition:all 0.15s;}
+.ch-filter-chip:hover{border-color:var(--star);color:var(--star);}
+.ch-filter-chip.active{background:rgba(239,159,39,0.1);border-color:var(--star);color:var(--star);box-shadow:0 0 6px rgba(239,159,39,0.15);}
+.ch-starred-empty{text-align:center;padding:2.5rem 1rem;color:var(--text3);font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;}
+.ch-starred-empty-icon{font-size:2rem;display:block;margin-bottom:10px;opacity:0.2;color:var(--star);}
+.ch-starred-empty-hint{font-size:9px;color:var(--text3);margin-top:6px;letter-spacing:0.06em;}
+
+/* RESOURCE ROWS inside chapter */
+.res-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(55,138,221,0.05);}
+.res-row:last-child{border-bottom:none;}
+.res-row-icon{width:28px;height:28px;border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;}
+.res-row-icon.notes{background:rgba(55,138,221,0.12);border:1px solid var(--border2);}
+.res-row-icon.pyq{background:rgba(239,159,39,0.1);border:1px solid rgba(239,159,39,0.2);}
+.res-row-icon.yt{background:rgba(255,76,76,0.1);border:1px solid rgba(255,76,76,0.2);}
+.res-row-info{flex:1;min-width:0;}
+.res-row-title{font-family:var(--sans);font-size:12px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.res-row-meta{font-family:var(--mono);font-size:9px;color:var(--text3);margin-top:2px;letter-spacing:0.04em;}
+.res-row-link{padding:4px 12px;font-family:var(--mono);font-size:9px;border-radius:2px;text-decoration:none;letter-spacing:0.06em;text-transform:uppercase;flex-shrink:0;transition:all 0.12s;cursor:pointer;border:none;}
+.res-row-link.notes{background:var(--accent-dim);border:1px solid var(--border2);color:var(--accent2);}
+.res-row-link.notes:hover{background:rgba(55,138,221,0.2);border-color:var(--accent);box-shadow:0 0 8px var(--accent-glow);}
+.res-row-link.pyq{background:rgba(239,159,39,0.08);border:1px solid rgba(239,159,39,0.25);color:var(--star);}
+.res-row-link.pyq:hover{background:rgba(239,159,39,0.16);box-shadow:0 0 8px rgba(239,159,39,0.2);}
+.res-row-link.yt{background:rgba(255,76,76,0.08);border:1px solid rgba(255,76,76,0.25);color:#ff6b6b;}
+.res-row-link.yt:hover{background:rgba(255,76,76,0.16);box-shadow:0 0 8px rgba(255,76,76,0.2);}
+
+/* YOUTUBE CARD GRID */
+.yt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;}
+.yt-card{background:var(--panel);border:1px solid var(--border);border-radius:6px;overflow:hidden;transition:border-color 0.2s,transform 0.18s,box-shadow 0.2s;animation:cardIn 0.3s ease both;cursor:pointer;}
+.yt-card:hover{border-color:rgba(255,76,76,0.4);transform:translateY(-2px);box-shadow:0 0 20px rgba(255,76,76,0.08);}
+.yt-thumb{position:relative;aspect-ratio:16/9;background:var(--bg3);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.yt-thumb img{width:100%;height:100%;object-fit:cover;}
+.yt-thumb-fallback{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.yt-play-icon{width:40px;height:40px;border-radius:50%;background:rgba(255,76,76,0.2);border:1px solid rgba(255,76,76,0.4);display:flex;align-items:center;justify-content:center;font-size:14px;}
+.yt-ch-label{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:0.06em;}
+.yt-duration{position:absolute;bottom:6px;right:6px;font-family:var(--mono);font-size:9px;padding:2px 6px;border-radius:2px;background:rgba(0,0,0,0.75);color:var(--text2);}
+.yt-info{padding:10px 12px 12px;}
+.yt-title{font-family:var(--sans);font-size:12px;font-weight:600;color:var(--text);line-height:1.4;margin-bottom:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.yt-meta-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.yt-channel{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:0.04em;}
+.yt-topic-tag{font-family:var(--mono);font-size:8px;padding:2px 7px;border-radius:2px;background:rgba(255,76,76,0.08);border:1px solid rgba(255,76,76,0.2);color:#ff6b6b;letter-spacing:0.06em;}
+
+/* PYQ CARD GRID */
+.pyq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;}
+.pyq-card{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;animation:cardIn 0.3s ease both;transition:border-color 0.2s;}
+.pyq-card:hover{border-color:rgba(239,159,39,0.3);}
+.pyq-card-head{display:flex;align-items:center;justify-content:space-between;}
+.pyq-year{font-family:var(--mono);font-size:10px;color:var(--star);letter-spacing:0.08em;}
+.pyq-qs{font-family:var(--mono);font-size:9px;color:var(--text3);}
+.pyq-title{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--text);line-height:1.35;}
+.pyq-tags{display:flex;gap:5px;flex-wrap:wrap;}
+.pyq-tag{font-family:var(--mono);font-size:8px;padding:2px 7px;border-radius:2px;background:rgba(239,159,39,0.08);border:1px solid rgba(239,159,39,0.2);color:var(--star);}
+.pyq-link{padding:5px 12px;font-family:var(--mono);font-size:9px;border-radius:2px;text-decoration:none;background:rgba(239,159,39,0.08);border:1px solid rgba(239,159,39,0.3);color:var(--star);letter-spacing:0.06em;text-transform:uppercase;transition:all 0.12s;align-self:flex-start;}
+.pyq-link:hover{background:rgba(239,159,39,0.16);box-shadow:0 0 8px rgba(239,159,39,0.2);}
+
+/* AI PANEL */
+.ai-panel{width:340px;flex-shrink:0;background:var(--bg2);border-left:1px solid var(--border2);display:flex;flex-direction:column;position:sticky;top:56px;height:calc(100vh - 56px);transition:width 0.25s ease,opacity 0.25s ease;overflow:hidden;}
+.ai-panel.hidden{width:0;opacity:0;border-left:none;}
+.ai-phdr{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.ai-ptitle{font-family:var(--mono);font-size:10px;color:var(--ai2);letter-spacing:0.14em;text-transform:uppercase;flex:1;}
+.ai-psub{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:0.06em;}
+.ai-tabs-p{display:flex;border-bottom:1px solid var(--border);flex-shrink:0;}
+.ai-tab{flex:1;padding:9px 4px;font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;background:none;border:none;cursor:crosshair;transition:color 0.15s;border-bottom:2px solid transparent;margin-bottom:-1px;}
+.ai-tab.active{color:var(--ai2);border-bottom-color:var(--ai2);}
+.ai-tab:hover:not(.active){color:var(--text2);}
+.ai-chat{display:flex;flex-direction:column;flex:1;overflow:hidden;}
+.chat-msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;}
+.chat-msgs::-webkit-scrollbar{width:3px;}
+.chat-msgs::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+.msg{display:flex;flex-direction:column;gap:3px;animation:msgIn 0.2s ease;}
+@keyframes msgIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.msg-lbl{font-family:var(--mono);font-size:8px;letter-spacing:0.1em;text-transform:uppercase;}
+.msg.user .msg-lbl{color:var(--accent);text-align:right;}
+.msg.ai   .msg-lbl{color:var(--ai);}
+.msg-bubble{padding:9px 12px;border-radius:4px;font-family:var(--sans);font-size:12px;line-height:1.55;}
+.msg.user .msg-bubble{background:var(--accent-dim);border:1px solid var(--border2);color:var(--text);text-align:right;}
+.msg.ai   .msg-bubble{background:var(--ai-dim);border:1px solid rgba(29,158,117,0.2);color:var(--text);}
+.tdots span{display:inline-block;animation:dt 1.2s infinite;}
+.tdots span:nth-child(2){animation-delay:0.2s;}
+.tdots span:nth-child(3){animation-delay:0.4s;}
+@keyframes dt{0%,60%,100%{opacity:0.2}30%{opacity:1}}
+.chat-foot{padding:10px 12px;border-top:1px solid var(--border);flex-shrink:0;}
+.quick-row{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;}
+.qbtn{padding:3px 9px;background:transparent;border:1px solid var(--border);border-radius:2px;color:var(--text3);font-family:var(--mono);font-size:9px;cursor:crosshair;letter-spacing:0.06em;transition:all 0.12s;}
+.qbtn:hover{border-color:var(--ai);color:var(--ai2);background:var(--ai-dim);}
+.chat-row-inp{display:flex;gap:7px;}
+.cinp{flex:1;padding:8px 10px;background:var(--bg3);border:1px solid var(--border2);border-radius:3px;color:var(--text);font-family:var(--mono);font-size:11px;outline:none;resize:none;height:36px;transition:border-color 0.15s;}
+.cinp:focus{border-color:var(--ai);}
+.cinp::placeholder{color:var(--text3);}
+.send-btn{padding:8px 12px;background:var(--ai-dim);border:1px solid var(--ai);border-radius:3px;color:var(--ai2);font-family:var(--mono);font-size:10px;cursor:crosshair;transition:all 0.15s;}
+.send-btn:hover{background:rgba(29,158,117,0.2);box-shadow:0 0 10px var(--ai-glow);}
+.send-btn:disabled{opacity:0.4;cursor:not-allowed;}
+.ai-actions{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;}
+.ai-actions::-webkit-scrollbar{width:3px;}
+.aact-btn{width:100%;padding:10px 14px;background:transparent;border:1px solid var(--border2);border-radius:3px;color:var(--text2);font-family:var(--mono);font-size:10px;letter-spacing:0.08em;cursor:crosshair;text-transform:uppercase;transition:all 0.15s;text-align:left;display:flex;align-items:center;gap:8px;}
+.aact-btn:hover{background:var(--ai-dim);border-color:var(--ai);color:var(--ai2);}
+.aact-result{background:var(--ai-dim);border:1px solid rgba(29,158,117,0.2);border-radius:3px;padding:10px 12px;font-family:var(--sans);font-size:12px;color:var(--text2);line-height:1.6;}
+.aact-result strong{color:var(--ai2);font-weight:600;}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.75);display:flex;align-items:center;justify-content:center;z-index:500;padding:1rem;backdrop-filter:blur(4px);}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:6px;padding:1.75rem;width:100%;max-width:440px;position:relative;box-shadow:0 0 40px rgba(55,138,221,0.12);animation:mIn 0.2s ease;}
+@keyframes mIn{from{opacity:0;transform:scale(0.97)}to{opacity:1;transform:scale(1)}}
+.modal::before,.modal::after{content:'';position:absolute;width:12px;height:12px;border-color:var(--accent);border-style:solid;}
+.modal::before{top:-1px;left:-1px;border-width:1px 0 0 1px;}
+.modal::after{bottom:-1px;right:-1px;border-width:0 1px 1px 0;}
+.modal-title{font-family:var(--mono);font-size:10px;letter-spacing:0.14em;color:var(--accent);text-transform:uppercase;margin-bottom:1.25rem;display:flex;align-items:center;gap:8px;}
+.modal-title::before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:0 0 6px var(--accent);}
+.field{margin-bottom:12px;}
+.field label{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);margin-bottom:6px;}
+.field input{width:100%;padding:9px 12px;background:var(--bg3);border:1px solid var(--border2);border-radius:3px;color:var(--text);font-family:var(--mono);font-size:12px;outline:none;transition:border-color 0.15s,box-shadow 0.15s;}
+.field input::placeholder{color:var(--text3);}
+.field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow);}
+.af-row{display:flex;gap:7px;margin-bottom:14px;}
+.af-inp{flex:1;padding:9px 12px;background:var(--bg3);border:1px solid var(--border2);border-radius:3px;color:var(--text);font-family:var(--mono);font-size:11px;outline:none;}
+.af-inp:focus{border-color:var(--ai);box-shadow:0 0 0 3px var(--ai-glow);}
+.af-inp::placeholder{color:var(--text3);}
+.af-btn{padding:9px 12px;background:var(--ai-dim);border:1px solid var(--ai);border-radius:3px;color:var(--ai2);font-family:var(--mono);font-size:10px;cursor:crosshair;text-transform:uppercase;letter-spacing:0.08em;white-space:nowrap;transition:all 0.15s;}
+.af-btn:disabled{opacity:0.4;cursor:not-allowed;}
+.af-status{font-family:var(--mono);font-size:9px;color:var(--ai);letter-spacing:0.08em;padding:6px 0;display:none;}
+.af-status.show{display:block;}
+.af-status.err{color:var(--danger);}
+.modal-footer{display:flex;gap:8px;justify-content:flex-end;margin-top:1.25rem;}
+.btn-cancel{padding:8px 16px;background:transparent;border:1px solid var(--border);border-radius:3px;color:var(--text3);font-family:var(--mono);font-size:10px;letter-spacing:0.08em;cursor:crosshair;text-transform:uppercase;}
+.btn-cancel:hover{border-color:var(--border2);color:var(--text2);}
+.btn-save{padding:8px 20px;background:var(--accent);border:1px solid var(--accent);border-radius:3px;color:#fff;font-family:var(--mono);font-size:10px;letter-spacing:0.1em;cursor:crosshair;text-transform:uppercase;transition:box-shadow 0.15s,opacity 0.15s;}
+.btn-save:hover{box-shadow:0 0 16px var(--accent-glow);opacity:0.9;}
+
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+@media(max-width:900px){.ai-panel{position:fixed;right:0;top:56px;z-index:150;box-shadow:-8px 0 32px rgba(0,0,0,0.5);}}
+@media(max-width:640px){header{padding:0 1rem;}.main-content{padding:1rem 1rem 3rem;}.exam-hero,.subj-res-hero{padding:1.5rem 1rem 1rem;}.exam-stats,.subjects-wrap,.res-pane,.res-tabs{padding-left:1rem;padding-right:1rem;margin-left:0;margin-right:0;}.hstat-div{display:none;}.header-stats{gap:10px;}}
+
+/* ═══════════════════════
+   ENGINEERING DEGREE CHOOSER
+═══════════════════════ */
+.eng-chooser-scroll{flex:1;min-width:0;overflow-y:auto;}
+.eng-chooser-hero{padding:2rem 2rem 1.5rem;max-width:1200px;margin:0 auto;}
+.eng-chooser-title{font-family:var(--sans);font-size:28px;font-weight:700;color:var(--text);margin-bottom:6px;}
+.eng-chooser-sub{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;}
+.eng-chooser-desc{font-family:var(--sans);font-size:13px;color:var(--text2);line-height:1.65;max-width:620px;}
+.degree-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px;max-width:1200px;margin:0 auto;padding:0 2rem 4rem;}
+.degree-tile{background:var(--panel);border:1px solid var(--border);border-radius:8px;overflow:hidden;cursor:pointer;transition:border-color 0.2s,box-shadow 0.2s,transform 0.18s;animation:cardIn 0.35s ease both;position:relative;}
+.degree-tile::before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0;transition:opacity 0.2s;}
+.degree-tile:hover{border-color:var(--border3);box-shadow:0 0 32px rgba(55,138,221,0.12);transform:translateY(-3px);}
+.degree-tile:hover::before{opacity:1;}
+.degree-tile-header{padding:22px 24px 18px;display:flex;align-items:flex-start;gap:16px;}
+.degree-badge{width:56px;height:56px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:0.04em;flex-shrink:0;}
+.degree-name{font-family:var(--sans);font-size:20px;font-weight:700;color:var(--text);margin-bottom:4px;letter-spacing:0.01em;}
+.degree-full{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;}
+.degree-desc{font-family:var(--sans);font-size:12px;color:var(--text2);line-height:1.6;}
+.degree-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+.degree-tag{font-family:var(--mono);font-size:9px;padding:3px 9px;border-radius:2px;letter-spacing:0.08em;text-transform:uppercase;}
+.degree-branches{padding:0 24px 18px;border-top:1px solid var(--border);}
+.degree-branches-label{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:0.12em;text-transform:uppercase;padding:12px 0 8px;}
+.branch-preview-list{display:flex;flex-direction:column;gap:0;}
+.branch-preview-item{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(55,138,221,0.06);font-family:var(--sans);font-size:12px;color:var(--text2);}
+.branch-preview-item:last-child{border-bottom:none;}
+.branch-preview-icon{font-size:14px;width:20px;text-align:center;flex-shrink:0;}
+.branch-preview-arrow{font-family:var(--mono);font-size:10px;color:var(--text3);margin-left:auto;}
+.degree-footer{padding:14px 24px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:rgba(55,138,221,0.03);}
+.degree-count{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:0.08em;}
+.degree-cta{padding:6px 16px;background:var(--accent-dim);border:1px solid var(--border2);border-radius:3px;color:var(--accent2);font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;transition:all 0.15s;}
+.degree-tile:hover .degree-cta{background:rgba(55,138,221,0.2);border-color:var(--accent);box-shadow:0 0 10px var(--accent-glow);}
+
+/* Branch list inside degree view */
+.branches-wrap{max-width:1200px;margin:0 auto;padding:0 2rem 4rem;}
+.branch-section-label{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.branch-section-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border2),transparent);}
+
+/* STARRED FILTER */
+.hstat.clickable{cursor:crosshair;transition:opacity 0.15s;}
+.hstat.clickable:hover{opacity:0.75;}
+.hstat.starred-active strong{color:var(--star);}
+.hstat.starred-active{position:relative;}
+.hstat.starred-active::after{content:'';position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);width:24px;height:2px;background:var(--star);border-radius:1px;}
+.starred-empty{grid-column:1/-1;text-align:center;padding:4rem 1rem;color:var(--text3);font-family:var(--mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;}
+.starred-empty-icon{font-size:2.5rem;display:block;margin-bottom:14px;opacity:0.25;color:var(--star);}
+.starred-empty-hint{font-size:9px;color:var(--text3);margin-top:8px;letter-spacing:0.06em;}
+
+/* HEADER STAR BUTTON (inside pages) */
+.btn-star-page{padding:7px 12px;background:transparent;border:1px solid var(--border);border-radius:4px;color:var(--text3);font-size:14px;cursor:crosshair;transition:all 0.15s;display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;letter-spacing:0.08em;white-space:nowrap;}
+.btn-star-page:hover{border-color:var(--star);color:var(--star);background:rgba(239,159,39,0.08);}
+.btn-star-page.on{border-color:var(--star);color:var(--star);background:rgba(239,159,39,0.1);box-shadow:0 0 10px rgba(239,159,39,0.15);}
+.btn-star-page .star-icon{font-size:13px;}
+
+/* ══════════════════════════════
+   ONBOARDING — VIEW 0
+══════════════════════════════ */
+.onboard-view{display:none;min-height:100vh;flex-direction:column;align-items:center;justify-content:center;padding:2rem;position:relative;z-index:1;}
+.onboard-view.active{display:flex;}
+.onboard-box{width:100%;max-width:680px;animation:cardIn 0.5s ease both;}
+.onboard-step{display:none;}
+.onboard-step.active{display:block;}
+
+.onboard-logo{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:0.15em;text-align:center;margin-bottom:2.5rem;display:flex;align-items:center;justify-content:center;gap:10px;}
+.onboard-logo-bracket{color:var(--text3);font-size:20px;line-height:1;}
+.onboard-progress{display:flex;align-items:center;gap:6px;margin-bottom:2rem;justify-content:center;}
+.onboard-step-dot{width:8px;height:8px;border-radius:50%;background:var(--border2);transition:all 0.2s;}
+.onboard-step-dot.done{background:var(--ai2);}
+.onboard-step-dot.active{background:var(--accent);width:24px;border-radius:4px;}
+.onboard-step-line{flex:none;width:32px;height:1px;background:var(--border);}
+
+.onboard-heading{font-family:var(--sans);font-size:26px;font-weight:700;color:var(--text);margin-bottom:8px;line-height:1.2;}
+.onboard-sub{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px;}
+.onboard-desc{font-family:var(--sans);font-size:13px;color:var(--text2);line-height:1.65;margin-bottom:1.75rem;}
+
+/* Exam grid on onboarding */
+.onboard-exam-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-bottom:1.5rem;}
+.onboard-exam-card{background:var(--panel);border:2px solid var(--border);border-radius:6px;padding:16px 14px;cursor:crosshair;transition:all 0.15s;display:flex;flex-direction:column;gap:6px;}
+.onboard-exam-card:hover{border-color:var(--border2);transform:translateY(-1px);}
+.onboard-exam-card.selected{border-color:var(--accent);background:var(--accent-dim);box-shadow:0 0 16px var(--accent-glow);}
+.onboard-exam-icon{font-size:22px;margin-bottom:2px;}
+.onboard-exam-name{font-family:var(--sans);font-size:15px;font-weight:700;color:var(--text);}
+.onboard-exam-cat{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;}
+.onboard-exam-desc{font-family:var(--sans);font-size:11px;color:var(--text2);line-height:1.45;margin-top:2px;}
+
+/* Branch grid on onboarding step 2 */
+.onboard-branch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-bottom:1.5rem;}
+.onboard-branch-card{background:var(--panel);border:2px solid var(--border);border-radius:6px;padding:14px;cursor:crosshair;transition:all 0.15s;display:flex;align-items:center;gap:12px;}
+.onboard-branch-card:hover{border-color:var(--border2);transform:translateY(-1px);}
+.onboard-branch-card.selected{border-color:var(--accent);background:var(--accent-dim);box-shadow:0 0 14px var(--accent-glow);}
+.onboard-branch-icon{font-size:20px;flex-shrink:0;}
+.onboard-branch-name{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--text);line-height:1.3;}
+.onboard-branch-sub{font-family:var(--mono);font-size:9px;color:var(--text3);margin-top:2px;letter-spacing:0.06em;}
+
+.onboard-skip{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:0.08em;text-decoration:none;cursor:crosshair;transition:color 0.15s;text-transform:uppercase;background:none;border:none;padding:0;}
+.onboard-skip:hover{color:var(--text2);}
+.onboard-actions{display:flex;align-items:center;justify-content:space-between;margin-top:0.5rem;}
+.onboard-btn{padding:10px 24px;background:var(--accent);border:1px solid var(--accent);border-radius:4px;color:#fff;font-family:var(--mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;cursor:crosshair;transition:all 0.15s;}
+.onboard-btn:hover{box-shadow:0 0 16px var(--accent-glow);opacity:0.9;}
+.onboard-btn:disabled{opacity:0.35;cursor:not-allowed;}
+.onboard-btn.secondary{background:transparent;border-color:var(--border2);color:var(--text3);}
+.onboard-btn.secondary:hover{border-color:var(--accent2);color:var(--accent2);}
+
+/* ══════════════════════════════
+   MY RESOURCES — VIEW DASHBOARD
+══════════════════════════════ */
+.myres-scroll{flex:1;min-width:0;overflow-y:auto;}
+.myres-hero{padding:1.75rem 2rem 1.25rem;max-width:1300px;margin:0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+.myres-greeting{display:flex;flex-direction:column;gap:4px;}
+.myres-eyebrow{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:0.12em;text-transform:uppercase;}
+.myres-title{font-family:var(--sans);font-size:26px;font-weight:700;color:var(--text);letter-spacing:0.01em;line-height:1.15;}
+.myres-subtitle{font-family:var(--sans);font-size:13px;color:var(--text2);line-height:1.5;margin-top:4px;max-width:480px;}
+.myres-edit-btn{padding:7px 14px;background:transparent;border:1px solid var(--border2);border-radius:4px;color:var(--text3);font-family:var(--mono);font-size:9px;letter-spacing:0.1em;cursor:crosshair;text-transform:uppercase;transition:all 0.15s;white-space:nowrap;align-self:flex-start;}
+.myres-edit-btn:hover{border-color:var(--accent);color:var(--accent2);}
+
+/* Quick-access subject tiles */
+.myres-main{max-width:1300px;margin:0 auto;padding:0 2rem;}
+.myres-section-head{display:flex;align-items:center;gap:12px;margin-bottom:1rem;}
+.myres-section-label{font-family:var(--mono);font-size:9px;letter-spacing:0.14em;color:var(--text3);text-transform:uppercase;flex-shrink:0;}
+.myres-section-line{flex:1;height:1px;background:linear-gradient(90deg,var(--border2),transparent);}
+.myres-section-cta{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;background:none;border:none;cursor:crosshair;transition:color 0.15s;padding:0;}
+.myres-section-cta:hover{color:var(--accent2);}
+
+/* Primary resource card — big hero tile */
+.myres-primary{background:var(--panel);border:1px solid var(--border2);border-radius:8px;padding:20px 24px;margin-bottom:1.5rem;display:flex;align-items:flex-start;gap:18px;cursor:pointer;transition:border-color 0.2s,box-shadow 0.2s;position:relative;overflow:hidden;}
+.myres-primary::before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);}
+.myres-primary:hover{border-color:var(--border3);box-shadow:0 0 28px rgba(55,138,221,0.1);}
+.myres-primary-icon{width:52px;height:52px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;font-weight:700;flex-shrink:0;letter-spacing:0.04em;}
+.myres-primary-title{font-family:var(--sans);font-size:20px;font-weight:700;color:var(--text);margin-bottom:3px;}
+.myres-primary-branch{font-family:var(--mono);font-size:9px;color:var(--accent2);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;}
+.myres-primary-summary{font-family:var(--sans);font-size:12px;color:var(--text2);line-height:1.6;max-width:600px;}
+.myres-primary-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
+.myres-quick-btn{padding:6px 14px;background:var(--accent-dim);border:1px solid var(--border2);border-radius:3px;color:var(--accent2);font-family:var(--mono);font-size:9px;letter-spacing:0.08em;text-transform:uppercase;cursor:crosshair;transition:all 0.15s;}
+.myres-quick-btn:hover{background:rgba(55,138,221,0.2);border-color:var(--accent);box-shadow:0 0 8px var(--accent-glow);}
+.myres-quick-btn.branch{background:rgba(29,158,117,0.08);border-color:rgba(29,158,117,0.3);color:var(--ai2);}
+.myres-quick-btn.branch:hover{background:rgba(29,158,117,0.18);border-color:var(--ai);box-shadow:0 0 8px var(--ai-glow);}
+
+/* Subject shortcuts grid */
+.myres-subjects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:1.5rem;}
+.myres-subj-card{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:14px;cursor:pointer;transition:all 0.18s;display:flex;align-items:center;gap:12px;animation:cardIn 0.3s ease both;}
+.myres-subj-card:hover{border-color:var(--border2);box-shadow:0 0 16px rgba(55,138,221,0.07);transform:translateY(-1px);}
+.myres-subj-icon{font-size:20px;flex-shrink:0;}
+.myres-subj-name{font-family:var(--sans);font-size:12px;font-weight:600;color:var(--text);line-height:1.3;}
+.myres-subj-marks{font-family:var(--mono);font-size:9px;color:var(--text3);margin-top:2px;letter-spacing:0.04em;}
+.myres-subj-arrow{font-family:var(--mono);font-size:11px;color:var(--text3);margin-left:auto;transition:color 0.15s;}
+.myres-subj-card:hover .myres-subj-arrow{color:var(--accent2);}
+
+/* Quick access 3-col links */
+.myres-three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.5rem;}
+@media(max-width:700px){.myres-three-col{grid-template-columns:1fr;}}
+.myres-link-card{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:14px 16px;cursor:pointer;transition:all 0.18s;animation:cardIn 0.3s ease both;}
+.myres-link-card:hover{border-color:var(--border2);transform:translateY(-1px);}
+.myres-link-card.notes{border-top:2px solid var(--accent);}
+.myres-link-card.pyq{border-top:2px solid var(--star);}
+.myres-link-card.yt{border-top:2px solid #ff4c4c;}
+.myres-link-card-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.myres-link-icon{font-size:16px;}
+.myres-link-title{font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;}
+.myres-link-card.notes .myres-link-title{color:var(--accent2);}
+.myres-link-card.pyq   .myres-link-title{color:var(--star);}
+.myres-link-card.yt    .myres-link-title{color:#ff6b6b;}
+.myres-link-count{font-family:var(--mono);font-size:22px;font-weight:700;margin-bottom:3px;}
+.myres-link-card.notes .myres-link-count{color:var(--accent2);}
+.myres-link-card.pyq   .myres-link-count{color:var(--star);}
+.myres-link-card.yt    .myres-link-count{color:#ff6b6b;}
+.myres-link-sub{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:0.06em;}
+.myres-link-cta{font-family:var(--mono);font-size:9px;letter-spacing:0.08em;text-transform:uppercase;margin-top:10px;opacity:0.6;}
+.myres-link-card.notes .myres-link-cta{color:var(--accent2);}
+.myres-link-card.pyq   .myres-link-cta{color:var(--star);}
+.myres-link-card.yt    .myres-link-cta{color:#ff6b6b;}
+
+/* Hero badge */
+.myres-hero-badge{display:flex;flex-direction:column;align-items:flex-end;gap:6px;}
+.myres-badge-icon{width:56px;height:56px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;font-family:var(--mono);font-weight:700;letter-spacing:0.03em;flex-shrink:0;}
+.myres-badge-name{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;text-align:right;}
+
+/* Recent / starred chapters panel */
+.myres-two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:2rem;}
+@media(max-width:860px){.myres-two-col{grid-template-columns:1fr;}}
+.myres-panel{background:var(--panel);border:1px solid var(--border);border-radius:6px;overflow:hidden;}
+.myres-panel-head{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.myres-panel-title{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:0.12em;text-transform:uppercase;}
+.myres-panel-count{font-family:var(--mono);font-size:9px;padding:2px 7px;border-radius:2px;background:var(--accent-dim);color:var(--accent2);border:1px solid var(--border2);}
+.myres-panel-body{padding:8px 0;}
+.myres-panel-item{display:flex;align-items:center;gap:10px;padding:8px 16px;cursor:pointer;transition:background 0.12s;}
+.myres-panel-item:hover{background:rgba(55,138,221,0.04);}
+.myres-panel-item-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.myres-panel-item-name{font-family:var(--sans);font-size:12px;color:var(--text2);flex:1;line-height:1.3;}
+.myres-panel-item-tag{font-family:var(--mono);font-size:8px;padding:2px 6px;border-radius:2px;flex-shrink:0;}
+.myres-panel-empty{padding:1.5rem;text-align:center;font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;}
+
+/* Explore section at bottom */
+.explore-section{max-width:1300px;margin:0 auto;padding:0 2rem 4rem;}
+.explore-toggle{display:flex;align-items:center;gap:10px;cursor:crosshair;margin-bottom:1rem;padding:12px 16px;background:var(--panel);border:1px solid var(--border);border-radius:6px;transition:border-color 0.15s;}
+.explore-toggle:hover{border-color:var(--border2);}
+.explore-toggle-label{font-family:var(--mono);font-size:10px;color:var(--text2);letter-spacing:0.1em;text-transform:uppercase;flex:1;}
+.explore-toggle-sub{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:0.06em;}
+.explore-toggle-arrow{font-family:var(--mono);font-size:12px;color:var(--text3);transition:transform 0.2s;}
+.explore-toggle.open .explore-toggle-arrow{transform:rotate(90deg);}
+.explore-content{display:none;}
+.explore-content.open{display:block;}
+.explore-inner-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;padding-top:4px;}
+.explore-card{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:16px;cursor:pointer;transition:border-color 0.2s,box-shadow 0.2s,transform 0.18s;display:flex;flex-direction:column;gap:8px;animation:cardIn 0.3s ease both;position:relative;overflow:hidden;}
+.explore-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0;transition:opacity 0.2s;}
+.explore-card:hover{border-color:var(--border2);box-shadow:0 0 18px rgba(55,138,221,0.08);transform:translateY(-1px);}
+.explore-card:hover::before{opacity:1;}
+.explore-card-top{display:flex;align-items:center;gap:10px;}
+.explore-card-icon{width:32px;height:32px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;font-weight:700;flex-shrink:0;}
+.explore-card-title{font-family:var(--sans);font-size:14px;font-weight:700;color:var(--text);flex:1;}
+.explore-card-cat{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;}
+.explore-card-summary{font-family:var(--sans);font-size:11px;color:var(--text2);line-height:1.5;}
+.explore-card-cta{font-family:var(--mono);font-size:9px;color:var(--accent2);letter-spacing:0.08em;text-transform:uppercase;padding:5px 0;align-self:flex-start;}
+@media(max-width:640px){
+  header{padding:0 1rem;}
+  .main-content{padding:1rem 1rem 3rem;}
+  .exam-hero,.subj-res-hero{padding:1.5rem 1rem 1rem;}
+  .exam-stats,.subjects-wrap,.res-pane,.res-tabs{padding-left:1rem;padding-right:1rem;margin-left:0;margin-right:0;}
+  .hstat-div{display:none;}
+  .header-stats{gap:10px;}
+  .myres-hero,.myres-main,.explore-section{padding-left:1rem;padding-right:1rem;}
+  .onboard-exam-grid{grid-template-columns:1fr 1fr;}
+  .onboard-branch-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════ VIEW 0: ONBOARDING (shown only once) ══════ -->
+<div class="onboard-view" id="view-onboard">
+  <div class="onboard-box">
+    <div class="onboard-logo">
+      <span class="onboard-logo-bracket">[</span>
+      <span><span class="blink"></span>MISSION CONTROL</span>
+      <span class="onboard-logo-bracket">]</span>
+    </div>
+
+    <!-- Progress dots -->
+    <div class="onboard-progress" id="ob-progress">
+      <div class="onboard-step-dot active" id="ob-dot-1"></div>
+      <div class="onboard-step-line"></div>
+      <div class="onboard-step-dot" id="ob-dot-2"></div>
+      <div class="onboard-step-line"></div>
+      <div class="onboard-step-dot" id="ob-dot-3"></div>
+    </div>
+
+    <!-- Step 1: Pick a resource -->
+    <div class="onboard-step active" id="ob-step-1">
+      <div class="onboard-sub">Step 1 of 3 // Choose a resource</div>
+      <div class="onboard-heading">What resource do you want as your home?</div>
+      <div class="onboard-desc">This becomes your personal dashboard. Pick the resource you use most — you can always explore everything else from there.</div>
+      <div class="onboard-exam-grid" id="ob-exam-grid"></div>
+      <div class="onboard-actions">
+        <button class="onboard-skip" onclick="skipOnboarding()">Skip setup</button>
+        <button class="onboard-btn" id="ob-btn-1" onclick="goToObStep2()" disabled>NEXT &#8594;</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Pick branch / subject / sub-option -->
+    <div class="onboard-step" id="ob-step-2">
+      <div class="onboard-sub" id="ob-step2-sub">Step 2 of 3 // Narrow it down</div>
+      <div class="onboard-heading" id="ob-branch-heading">Which section?</div>
+      <div class="onboard-desc" id="ob-branch-desc">Select the specific area you want your dashboard focused on.</div>
+      <div class="onboard-branch-grid" id="ob-branch-grid"></div>
+      <div class="onboard-actions">
+        <button class="onboard-btn secondary" onclick="goToObStep1()">&#8592; BACK</button>
+        <button class="onboard-btn" id="ob-btn-2" onclick="goToObStep3()" disabled>NEXT &#8594;</button>
+      </div>
+    </div>
+
+    <!-- Step 3: Name (optional) -->
+    <div class="onboard-step" id="ob-step-3">
+      <div class="onboard-sub">Step 3 of 3 // Make it yours</div>
+      <div class="onboard-heading">What should we call you?</div>
+      <div class="onboard-desc">Optional — your name appears on your dashboard so it feels personal. Press Enter or click Launch to finish.</div>
+      <div style="margin-bottom:1.5rem">
+        <input id="ob-name-input" type="text" placeholder="YOUR NAME / CALLSIGN"
+          style="width:100%;padding:12px 16px;background:var(--panel);border:1px solid var(--border2);border-radius:4px;color:var(--text);font-family:var(--mono);font-size:13px;letter-spacing:0.06em;outline:none;"
+          oninput="this.style.borderColor='var(--accent)'"
+          onkeydown="if(event.key==='Enter')finishOnboarding()">
+      </div>
+      <div class="onboard-actions">
+        <button class="onboard-btn secondary" onclick="goToObStep2Back()">&#8592; BACK</button>
+        <button class="onboard-btn" onclick="finishOnboarding()">LAUNCH MY RESOURCES &#9656;</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ VIEW 0b: MY RESOURCES (default home after setup) ══════ -->
+<div class="view" id="view-myres">
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-bracket">[</span>
+        <div><span class="logo-text"><span class="blink"></span>MISSION CONTROL</span><span class="logo-sub" id="myres-logo-sub">MY RESOURCES</span></div>
+        <span class="logo-bracket">]</span>
+      </div>
+      <div class="header-stats">
+        <div class="hstat clickable" id="myres-starred-stat" onclick="goToStarredFilter()" title="View starred resources"><strong id="myres-stat-starred">0</strong>STARRED</div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><strong id="myres-stat-ch">0</strong>CH STARRED</div>
+      </div>
+      <button class="myres-edit-btn" onclick="openOnboardAgain()">&#9998; CHANGE</button>
+      <button class="btn-aitog" onclick="toggleAI()"><span class="ai-dot"></span><span id="ail-mr">CLAUDE AI</span></button>
+    </div>
+  </header>
+  <div class="body-split">
+    <div class="myres-scroll" id="myres-scroll">
+
+      <!-- Personal hero -->
+      <div class="myres-hero">
+        <div class="myres-greeting">
+          <div class="myres-eyebrow" id="myres-eyebrow">&#9670; MISSION CONTROL // MY RESOURCES</div>
+          <div class="myres-title" id="myres-title">Welcome back</div>
+          <div class="myres-subtitle" id="myres-subtitle">Your personalised study dashboard.</div>
+        </div>
+        <div id="myres-hero-badge"></div>
+      </div>
+
+      <div class="myres-main">
+
+        <!-- SECTION: Subjects of chosen branch/resource -->
+        <div class="myres-section-head">
+          <span class="myres-section-label" id="myres-subj-label">&#9670; MY SUBJECTS</span>
+          <div class="myres-section-line"></div>
+        </div>
+        <div class="myres-subjects-grid" id="myres-subj-grid"></div>
+
+        <!-- SECTION: Quick links — Notes / PYQs / YouTube for the branch -->
+        <div class="myres-section-head" id="myres-links-head" style="margin-top:0.25rem">
+          <span class="myres-section-label">&#9670; QUICK ACCESS</span>
+          <div class="myres-section-line"></div>
+        </div>
+        <div class="myres-three-col" id="myres-quick-links"></div>
+
+        <!-- SECTION: Starred chapters + starred resources -->
+        <div class="myres-two-col" style="margin-top:1.5rem">
+          <div class="myres-panel">
+            <div class="myres-panel-head">
+              <span class="myres-panel-title">&#9733; STARRED CHAPTERS</span>
+              <span class="myres-panel-count" id="myres-panel-ch-count">0</span>
+            </div>
+            <div class="myres-panel-body" id="myres-panel-chapters"></div>
+          </div>
+          <div class="myres-panel">
+            <div class="myres-panel-head">
+              <span class="myres-panel-title">&#9733; STARRED RESOURCES</span>
+              <span class="myres-panel-count" id="myres-panel-star-count">0</span>
+            </div>
+            <div class="myres-panel-body" id="myres-panel-starred"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Explore other resources — collapsed by default -->
+      <div class="explore-section">
+        <div class="myres-section-head">
+          <span class="myres-section-label">&#9644; EXPLORE OTHER RESOURCES</span>
+          <div class="myres-section-line"></div>
+        </div>
+        <div class="explore-toggle" id="explore-toggle" onclick="toggleExplore()">
+          <div>
+            <div class="explore-toggle-label">All Exams &amp; Resources</div>
+            <div class="explore-toggle-sub">JEE · NEET · NDA · Engineering · GATE · UPSC · MBA · Medical</div>
+          </div>
+          <span class="explore-toggle-arrow">&#9656;</span>
+        </div>
+        <div class="explore-content" id="explore-content">
+          <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
+            <button class="myres-quick-btn" onclick="showView('view-home');render()" style="font-size:10px;padding:8px 18px;">OPEN FULL EXPLORE VIEW &#8599;</button>
+          </div>
+          <div class="explore-inner-grid" id="explore-grid"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- AI Panel for My Resources -->
+    <aside class="ai-panel" id="aip-mr">
+      <div class="ai-phdr"><div><div class="ai-ptitle">&#9670; Claude AI</div><div class="ai-psub" id="mr-ai-sub">Your study assistant</div></div></div>
+      <div class="ai-tabs-p">
+        <button class="ai-tab active" onclick="swTabMR('chat')" id="tmrc">CHAT</button>
+        <button class="ai-tab" onclick="swTabMR('analyze')" id="tmra">ANALYZE</button>
+      </div>
+      <div class="ai-chat" id="pmrc">
+        <div class="chat-msgs" id="msgs-mr">
+          <div class="msg ai"><span class="msg-lbl">CLAUDE //</span><div class="msg-bubble" id="mr-greeting">Your dashboard is ready.</div></div>
+        </div>
+        <div class="chat-foot">
+          <div class="quick-row" id="mr-quick"></div>
+          <div class="chat-row-inp">
+            <textarea class="cinp" id="ci-mr" placeholder="ASK CLAUDE..." onkeydown="ckMR(event)"></textarea>
+            <button class="send-btn" onclick="scMR()" id="sb-mr">SEND</button>
+          </div>
+        </div>
+      </div>
+      <div class="ai-actions" id="pmra" style="display:none">
+        <div style="font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px">QUICK ANALYSIS</div>
+        <button class="aact-btn" onclick="raMR('plan')">&#9644; Build my study plan</button>
+        <button class="aact-btn" onclick="raMR('gaps')">&#9654; Find knowledge gaps</button>
+        <button class="aact-btn" onclick="raMR('priority')">&#9656; Prioritise my chapters</button>
+        <button class="aact-btn" onclick="raMR('timeline')">&#9670; Exam timeline check</button>
+        <div id="mr-ar" style="display:none" class="aact-result"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ══════ VIEW 1: HOME (EXPLORE ALL) ══════ -->
+<div class="view" id="view-home">
+  <header>
+    <div class="header-inner">
+      <div class="logo" onclick="goHome()" style="cursor:crosshair">
+        <span class="logo-bracket">[</span>
+        <div><span class="logo-text"><span class="blink"></span>MISSION CONTROL</span><span class="logo-sub">EXPLORE ALL RESOURCES</span></div>
+        <span class="logo-bracket">]</span>
+      </div>
+      <button class="btn-back" onclick="goHome()">&#8592; MY RESOURCES</button>
+      <div class="header-stats">
+        <div class="hstat"><strong id="stat-total">0</strong>RESOURCES</div>
+        <div class="hstat-div"></div>
+        <div class="hstat clickable" id="starred-stat" onclick="toggleStarredFilter()" title="Click to filter starred resources"><strong id="stat-starred">0</strong>STARRED</div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><strong id="stat-cats">0</strong>CATEGORIES</div>
+      </div>
+      <button class="btn-aitog" onclick="toggleAI()"><span class="ai-dot"></span><span id="ail1">CLAUDE AI</span></button>
+    </div>
+  </header>
+  <div class="body-split">
+    <div class="main-content">
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6.5" cy="6.5" r="5"/><path d="M11 11l3 3" stroke-linecap="round"/></svg>
+          <input type="text" id="search" placeholder="SEARCH RESOURCES..." oninput="render()">
+        </div>
+        <button class="btn-primary" onclick="openModal()">+ NEW RESOURCE</button>
+      </div>
+      <div class="filter-row"><span class="filter-label">FILTER //</span><div id="cat-bar"></div></div>
+      <div class="section-head"><span class="section-head-label" id="result-label">RESULTS</span><div class="section-head-line"></div></div>
+      <div class="grid" id="grid"></div>
+    </div>
+    <aside class="ai-panel" id="aip1">
+      <div class="ai-phdr"><div><div class="ai-ptitle">&#9670; Claude AI</div><div class="ai-psub">Study intelligence layer</div></div></div>
+      <div class="ai-tabs-p">
+        <button class="ai-tab active" onclick="swTab1('chat')" id="t1c">CHAT</button>
+        <button class="ai-tab" onclick="swTab1('analyze')" id="t1a">ANALYZE</button>
+      </div>
+      <div class="ai-chat" id="p1c">
+        <div class="chat-msgs" id="msgs1">
+          <div class="msg ai"><span class="msg-lbl">CLAUDE //</span><div class="msg-bubble">Mission Control online. Click any exam card to explore its subjects — each subject has Notes, PYQs, and YouTube playlists. Ask me anything!</div></div>
+        </div>
+        <div class="chat-foot">
+          <div class="quick-row">
+            <button class="qbtn" onclick="qask1('Summarize my resources')">SUMMARIZE</button>
+            <button class="qbtn" onclick="qask1('What should I study next?')">NEXT TOPIC</button>
+            <button class="qbtn" onclick="qask1('Find gaps in my collection')">FIND GAPS</button>
+          </div>
+          <div class="chat-row-inp">
+            <textarea class="cinp" id="ci1" placeholder="ASK CLAUDE..." onkeydown="ck1(event)"></textarea>
+            <button class="send-btn" onclick="sc1()" id="sb1">SEND</button>
+          </div>
+        </div>
+      </div>
+      <div class="ai-actions" id="p1a" style="display:none">
+        <div style="font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px">QUICK ACTIONS</div>
+        <button class="aact-btn" onclick="ra1('topic_map')">&#9644; Map topics</button>
+        <button class="aact-btn" onclick="ra1('study_plan')">&#9654; Generate study plan</button>
+        <button class="aact-btn" onclick="ra1('weak_spots')">&#9656; Find weak spots</button>
+        <button class="aact-btn" onclick="ra1('quiz')">&#9670; Quiz me</button>
+        <div id="ar1" style="display:none" class="aact-result"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ══════ VIEW 1.5: ENGINEERING DEGREE CHOOSER ══════ -->
+<div class="view" id="view-eng-chooser">
+  <header>
+    <div class="header-inner">
+      <div class="logo" onclick="goHome()" style="cursor:crosshair">
+        <span class="logo-bracket">[</span>
+        <div><span class="logo-text"><span class="blink"></span>MISSION CONTROL</span><span class="logo-sub">ENGINEERING // SELECT DEGREE</span></div>
+        <span class="logo-bracket">]</span>
+      </div>
+      <button class="btn-back" onclick="goHome()">&#8592; HOME</button>
+      <button class="btn-aitog" onclick="toggleAI()" style="margin-left:auto"><span class="ai-dot"></span><span id="ail15">CLAUDE AI</span></button>
+    </div>
+  </header>
+  <div class="body-split">
+    <div class="eng-chooser-scroll">
+      <div class="eng-chooser-hero">
+        <div class="eng-chooser-title">Engineering</div>
+        <div class="eng-chooser-sub">JoSAA Counselling // Select degree path</div>
+        <div class="eng-chooser-desc">Choose your degree level to explore branch-wise subjects, chapter notes, PYQs, and curated YouTube lectures for each discipline.</div>
+      </div>
+      <div class="degree-grid" id="degree-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ VIEW 1.6: ENGINEERING BRANCHES (B.Tech / M.Tech) ══════ -->
+<div class="view" id="view-eng-branches">
+  <header>
+    <div class="header-inner">
+      <div class="logo" onclick="goHome()" style="cursor:crosshair">
+        <span class="logo-bracket">[</span>
+        <div><span class="logo-text"><span class="blink"></span>MISSION CONTROL</span><span class="logo-sub" id="engbc">ENGINEERING</span></div>
+        <span class="logo-bracket">]</span>
+      </div>
+      <button class="btn-back" onclick="backToEngChooser()">&#8592; ENGINEERING</button>
+      <button class="btn-star-page" id="engdeg-star-btn" onclick="toggleEngDegStar()"><span class="star-icon">&#9733;</span><span id="engdeg-star-label">STAR</span></button>
+      <button class="btn-aitog" onclick="toggleAI()" style="margin-left:auto"><span class="ai-dot"></span><span id="ail16">CLAUDE AI</span></button>
+    </div>
+  </header>
+  <div class="body-split">
+    <div class="exam-scroll" id="eng-branch-scroll">
+      <div class="exam-hero" id="eng-degree-hero"></div>
+      <div class="branches-wrap">
+        <div class="section-head">
+          <span class="section-head-label">BRANCHES — CLICK TO EXPLORE SUBJECTS</span>
+          <div class="section-head-line"></div>
+          <div class="wt-legend">
+            <div class="wl"><span class="wldot" style="background:var(--danger)"></span>HIGH</div>
+            <div class="wl"><span class="wldot" style="background:var(--star)"></span>MED</div>
+            <div class="wl"><span class="wldot" style="background:var(--ai)"></span>LOW</div>
+          </div>
+        </div>
+        <div class="subjects-grid" id="eng-branch-grid"></div>
+      </div>
+    </div>
+    <aside class="ai-panel" id="aip16">
+      <div class="ai-phdr"><div><div class="ai-ptitle">&#9670; Claude AI</div><div class="ai-psub" id="engaisub">Engineering assistant</div></div></div>
+      <div class="ai-tabs-p">
+        <button class="ai-tab active" onclick="swTabEng('chat')" id="te-c">CHAT</button>
+        <button class="ai-tab" onclick="swTabEng('tips')" id="te-t">TIPS</button>
+      </div>
+      <div class="ai-chat" id="pe-c">
+        <div class="chat-msgs" id="msgsEng">
+          <div class="msg ai"><span class="msg-lbl">CLAUDE //</span><div class="msg-bubble" id="eng-greet">Select a branch to get started.</div></div>
+        </div>
+        <div class="chat-foot">
+          <div class="quick-row" id="eng-quick"></div>
+          <div class="chat-row-inp">
+            <textarea class="cinp" id="ci-eng" placeholder="ASK ABOUT THIS DEGREE..." onkeydown="ckEng(event)"></textarea>
+            <button class="send-btn" onclick="scEng()" id="sb-eng">SEND</button>
+          </div>
+        </div>
+      </div>
+      <div class="ai-actions" id="pe-t" style="display:none">
+        <div style="font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px">DEGREE STRATEGIES</div>
+        <button class="aact-btn" onclick="etEng('scope')">&#9644; Career scope &amp; placements</button>
+        <button class="aact-btn" onclick="etEng('compare')">&#9654; Compare branches</button>
+        <button class="aact-btn" onclick="etEng('skills')">&#9656; Core skills needed</button>
+        <button class="aact-btn" onclick="etEng('colleges')">&#9670; Top colleges for this degree</button>
+        <div id="eng-tips-result" style="display:none" class="aact-result"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ══════ VIEW 2: EXAM DETAIL ══════ -->
+<div class="view" id="view-exam">
+  <header>
+    <div class="header-inner">
+      <div class="logo" onclick="goHome()" style="cursor:crosshair">
+        <span class="logo-bracket">[</span>
+        <div><span class="logo-text"><span class="blink"></span>MISSION CONTROL</span><span class="logo-sub" id="ebc">EXAM</span></div>
+        <span class="logo-bracket">]</span>
+      </div>
+      <button class="btn-back" onclick="goHome()">&#8592; HOME</button>
+      <button class="btn-star-page" id="exam-star-btn" onclick="toggleExamStar()"><span class="star-icon">&#9733;</span><span id="exam-star-label">STAR</span></button>
+      <button class="btn-aitog" onclick="toggleAI()" style="margin-left:auto"><span class="ai-dot"></span><span id="ail2">CLAUDE AI</span></button>
+    </div>
+  </header>
+  <div class="body-split">
+    <div class="exam-scroll" id="exam-scroll">
+      <div class="exam-hero" id="exam-hero"></div>
+      <div class="exam-stats" id="exam-stats"></div>
+      <div class="subjects-wrap">
+        <div class="section-head">
+          <span class="section-head-label">SUBJECT BREAKDOWN — CLICK TO EXPLORE</span>
+          <div class="section-head-line"></div>
+          <div class="wt-legend">
+            <div class="wl"><span class="wldot" style="background:var(--danger)"></span>HIGH</div>
+            <div class="wl"><span class="wldot" style="background:var(--star)"></span>MED</div>
+            <div class="wl"><span class="wldot" style="background:var(--ai)"></span>LOW</div>
+          </div>
+        </div>
+        <div class="subjects-grid" id="subj-grid"></div>
+      </div>
+    </div>
+    <aside class="ai-panel" id="aip2">
+      <div class="ai-phdr"><div><div class="ai-ptitle">&#9670; Claude AI</div><div class="ai-psub" id="esub">Exam assistant</div></div></div>
+      <div class="ai-tabs-p">
+        <button class="ai-tab active" onclick="swTab2('chat')" id="t2c">CHAT</button>
+        <button class="ai-tab" onclick="swTab2('tips')" id="t2t">TIPS</button>
+      </div>
+      <div class="ai-chat" id="p2c">
+        <div class="chat-msgs" id="msgs2">
+          <div class="msg ai"><span class="msg-lbl">CLAUDE //</span><div class="msg-bubble" id="egreet">Loading...</div></div>
+        </div>
+        <div class="chat-foot">
+          <div class="quick-row" id="equick"></div>
+          <div class="chat-row-inp">
+            <textarea class="cinp" id="ci2" placeholder="ASK ABOUT THIS EXAM..." onkeydown="ck2(event)"></textarea>
+            <button class="send-btn" onclick="sc2()" id="sb2">SEND</button>
+          </div>
+        </div>
+      </div>
+      <div class="ai-actions" id="p2t" style="display:none">
+        <div style="font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px">EXAM STRATEGIES</div>
+        <button class="aact-btn" onclick="et('strategy')">&#9644; Best prep strategy</button>
+        <button class="aact-btn" onclick="et('books')">&#9654; Books &amp; resources</button>
+        <button class="aact-btn" onclick="et('schedule')">&#9656; 3-month schedule</button>
+        <button class="aact-btn" onclick="et('mistakes')">&#9670; Mistakes to avoid</button>
+        <button class="aact-btn" onclick="et('mock')">&#9632; Mock test strategy</button>
+        <div id="tr2" style="display:none" class="aact-result"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ══════ VIEW 3: SUBJECT RESOURCES ══════ -->
+<div class="view" id="view-subject">
+  <header>
+    <div class="header-inner">
+      <div class="logo" onclick="goHome()" style="cursor:crosshair">
+        <span class="logo-bracket">[</span>
+        <div><span class="logo-text"><span class="blink"></span>MISSION CONTROL</span><span class="logo-sub" id="sbc">SUBJECT</span></div>
+        <span class="logo-bracket">]</span>
+      </div>
+      <button class="btn-back" id="back-to-exam" onclick="backToExam()">&#8592; <span id="back-exam-label">EXAM</span></button>
+      <button class="btn-star-page" id="subj-star-btn" onclick="toggleSubjStar()"><span class="star-icon">&#9733;</span><span id="subj-star-label">STAR</span></button>
+      <button class="btn-aitog" onclick="toggleAI()" style="margin-left:auto"><span class="ai-dot"></span><span id="ail3">CLAUDE AI</span></button>
+    </div>
+  </header>
+  <div class="body-split">
+    <div class="subj-res-scroll" id="subj-res-scroll">
+      <div class="subj-res-hero" id="subj-res-hero"></div>
+      <div class="res-tabs" id="res-tabs">
+        <button class="res-tab active" onclick="swResTab('notes')" id="rt-notes">
+          &#9646; CHAPTER NOTES <span class="tab-count" id="tc-notes">0</span>
+        </button>
+        <button class="res-tab pyq" onclick="swResTab('pyq')" id="rt-pyq">
+          &#9670; CHAPTERWISE PYQs <span class="tab-count" id="tc-pyq">0</span>
+        </button>
+        <button class="res-tab yt" onclick="swResTab('yt')" id="rt-yt">
+          &#9654; YOUTUBE LECTURES <span class="tab-count" id="tc-yt">0</span>
+        </button>
+      </div>
+      <div class="res-pane active" id="pane-notes">
+        <div class="chapter-list" id="notes-list"></div>
+      </div>
+      <div class="res-pane" id="pane-pyq">
+        <div class="pyq-grid" id="pyq-grid"></div>
+      </div>
+      <div class="res-pane" id="pane-yt">
+        <div class="yt-grid" id="yt-grid"></div>
+      </div>
+    </div>
+    <aside class="ai-panel" id="aip3">
+      <div class="ai-phdr"><div><div class="ai-ptitle">&#9670; Claude AI</div><div class="ai-psub" id="ssub">Subject assistant</div></div></div>
+      <div class="ai-tabs-p">
+        <button class="ai-tab active" onclick="swTab3('chat')" id="t3c">CHAT</button>
+        <button class="ai-tab" onclick="swTab3('tips')" id="t3t">DEEP DIVE</button>
+      </div>
+      <div class="ai-chat" id="p3c">
+        <div class="chat-msgs" id="msgs3">
+          <div class="msg ai"><span class="msg-lbl">CLAUDE //</span><div class="msg-bubble" id="sgreet">Subject loaded.</div></div>
+        </div>
+        <div class="chat-foot">
+          <div class="quick-row" id="squick"></div>
+          <div class="chat-row-inp">
+            <textarea class="cinp" id="ci3" placeholder="ASK ABOUT THIS SUBJECT..." onkeydown="ck3(event)"></textarea>
+            <button class="send-btn" onclick="sc3()" id="sb3">SEND</button>
+          </div>
+        </div>
+      </div>
+      <div class="ai-actions" id="p3t" style="display:none">
+        <div style="font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px">DEEP DIVE</div>
+        <button class="aact-btn" onclick="sd('important')">&#9644; Most important chapters</button>
+        <button class="aact-btn" onclick="sd('formula')">&#9654; Key formulas &amp; concepts</button>
+        <button class="aact-btn" onclick="sd('timeline')">&#9656; Chapter study timeline</button>
+        <button class="aact-btn" onclick="sd('mistakes')">&#9670; Common mistakes</button>
+        <div id="sdr" style="display:none" class="aact-result"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div id="modal-root"></div>
+
+<script>
+const STORE='mctl_v7', API='https://api.anthropic.com/v1/messages', MODEL='claude-sonnet-4-20250514';
+let resources=[], activeCategory='All', aiOpen=true;
+let currentExam=null, currentSubject=null, currentEngDegree=null;
+let ch1=[], ch2=[], ch3=[];
+
+/* ═══════════════════
+   SUBJECT RESOURCE DATA
+   Structure: subjectResources[examKey][subjectName] = { chapters, pyqs, youtube }
+═══════════════════ */
+const SR = {
+  JEE: {
+    Physics: {
+      chapters: [
+        {n:'Mechanics — Laws of Motion & Work-Energy',w:'high',notes:[
+          {title:'Class Notes — Laws of Motion',src:'Physics Wallah',url:'https://www.pw.live/study-material'},
+          {title:'HC Verma Chapter 5-6 Summary',src:'HC Verma',url:'https://hcverma.in'},
+          {title:'Motion & Work — Short Notes PDF',src:'Allen',url:'https://allen.ac.in/studymaterial'}]},
+        {n:'Electrostatics & Current Electricity',w:'high',notes:[
+          {title:'Electrostatics Complete Notes',src:'Resonance',url:'https://resonance.ac.in'},
+          {title:'Current Electricity — Formula Sheet',src:'Physics Wallah',url:'https://pw.live'},
+          {title:'NCERT Chapter 1-3 Notes',src:'NCERT',url:'https://ncert.nic.in'}]},
+        {n:'Optics — Ray & Wave',w:'high',notes:[
+          {title:'Ray Optics — Master Notes',src:'Unacademy',url:'https://unacademy.com'},
+          {title:'Wave Optics Short Notes',src:'Vedantu',url:'https://vedantu.com'}]},
+        {n:'Modern Physics',w:'med',notes:[
+          {title:'Photoelectric Effect & Nuclear Physics',src:'Allen',url:'https://allen.ac.in'}]},
+        {n:'Thermodynamics & Kinetic Theory',w:'med',notes:[
+          {title:'Thermodynamics Complete Chapter Notes',src:'Physics Wallah',url:'https://pw.live'}]},
+        {n:'Magnetic Effects of Current',w:'med',notes:[
+          {title:'Magnetism Notes + Formulas',src:'Resonance',url:'https://resonance.ac.in'}]},
+        {n:'Waves & Oscillations',w:'low',notes:[
+          {title:'SHM & Wave Motion Notes',src:'Vedantu',url:'https://vedantu.com'}]},
+        {n:'Fluid Mechanics',w:'low',notes:[
+          {title:'Fluid Mechanics Short Notes',src:'Etoos',url:'https://etooscom.in'}]}
+      ],
+      pyqs:[
+        {yr:'2024',q:28,title:'JEE Mains 2024 — Physics All Shifts',tags:['full paper','solutions'],url:'https://jeemain.nta.ac.in'},
+        {yr:'2023',q:25,title:'JEE Mains 2023 — Physics Chapterwise',tags:['chapterwise','detailed'],url:'https://jeemain.nta.ac.in'},
+        {yr:'2022',q:30,title:'JEE Advanced 2022 — Physics',tags:['advanced','conceptual'],url:'https://jeeadv.ac.in'},
+        {yr:'2021',q:26,title:'JEE Mains 2021 Phase 1 & 2 — Physics',tags:['numerical','MCQ'],url:'https://jeemain.nta.ac.in'},
+        {yr:'2020',q:25,title:'JEE Mains 2020 — Physics Shifts',tags:['trend analysis'],url:'https://jeemain.nta.ac.in'},
+        {yr:'2019-17',q:80,title:'3-Year Chapterwise Compilation',tags:['compilation','topicwise'],url:'https://pyqbank.com'},
+      ],
+      youtube:[
+        {title:'Complete Physics for JEE — Full Playlist',channel:'Physics Wallah',topic:'Full Syllabus',dur:'180+ hrs',id:'PW_JEE_Physics',url:'https://youtube.com/@PhysicsWallah'},
+        {title:'Mechanics Masterclass — Irodov Level',channel:'IIT JEE Rankers',topic:'Mechanics',dur:'40 hrs',id:'mech_rank',url:'https://youtube.com/results?search_query=JEE+Mechanics+masterclass'},
+        {title:'Electrostatics & Circuits — Zero to Hero',channel:'Unacademy JEE',topic:'Electrostatics',dur:'22 hrs',id:'elec_una',url:'https://youtube.com/@UnacademyJEEEnglish'},
+        {title:'Optics Crash Course — All Concepts',channel:'Vedantu JEE',topic:'Optics',dur:'8 hrs',id:'opt_ved',url:'https://youtube.com/@VedantuJEE'},
+        {title:'Modern Physics — Concepts + PYQ',channel:'Motion Education',topic:'Modern Physics',dur:'12 hrs',id:'mod_mot',url:'https://youtube.com/results?search_query=JEE+Modern+Physics+Motion'},
+        {title:'Thermodynamics Full Chapter in 6 hours',channel:'Arjuna JEE',topic:'Thermodynamics',dur:'6 hrs',id:'thermo_arj',url:'https://youtube.com/results?search_query=JEE+Thermodynamics+Arjuna'},
+      ]
+    },
+    Chemistry: {
+      chapters:[
+        {n:'Organic — Reaction Mechanisms & Named Rxns',w:'high',notes:[
+          {title:'Reaction Mechanisms Master Notes',src:'N Avasthi',url:'https://amazon.in'},
+          {title:'Named Reactions PDF — 60 Reactions',src:'Allen',url:'https://allen.ac.in'},
+          {title:'Organic Chemistry by MS Chauhan Summary',src:'Organic Notes',url:'https://resonance.ac.in'}]},
+        {n:'Chemical Bonding & Molecular Structure',w:'high',notes:[
+          {title:'Chemical Bonding Complete Notes',src:'NCERT + Allen',url:'https://allen.ac.in'},
+          {title:'MOT & Hybridisation Short Notes',src:'Physics Wallah',url:'https://pw.live'}]},
+        {n:'Coordination Compounds',w:'high',notes:[
+          {title:'Coordination Chemistry Notes',src:'Resonance',url:'https://resonance.ac.in'}]},
+        {n:'Electrochemistry',w:'med',notes:[
+          {title:'Electrochemistry — Formulas & Concepts',src:'Vedantu',url:'https://vedantu.com'}]},
+        {n:'Thermodynamics & Equilibrium',w:'med',notes:[
+          {title:'Chemical Thermodynamics Complete',src:'Allen',url:'https://allen.ac.in'}]},
+        {n:'p-Block & d-Block Elements',w:'med',notes:[
+          {title:'p-Block Notes (Groups 13-18)',src:'JD Lee Summary',url:'https://amazon.in'},
+          {title:'d-Block & Transition Metals Notes',src:'Unacademy',url:'https://unacademy.com'}]},
+        {n:'Surface Chemistry & States of Matter',w:'low',notes:[
+          {title:'Surface Chemistry Short Notes',src:'NCERT',url:'https://ncert.nic.in'}]},
+        {n:'Environmental Chemistry',w:'low',notes:[
+          {title:'Environmental Chem 1-Page Summary',src:'Quick Revision',url:'https://pw.live'}]}
+      ],
+      pyqs:[
+        {yr:'2024',q:25,title:'JEE Mains 2024 Chemistry — All Shifts',tags:['solutions','analysis'],url:'https://jeemain.nta.ac.in'},
+        {yr:'2023',q:22,title:'Organic Chemistry PYQs 2017-2023',tags:['organic','topicwise'],url:'https://pyqbank.com'},
+        {yr:'2022',q:28,title:'JEE Advanced 2022 Chemistry',tags:['advanced','multi-correct'],url:'https://jeeadv.ac.in'},
+        {yr:'2020-19',q:50,title:'Inorganic Chemistry Chapterwise PYQs',tags:['inorganic','compilation'],url:'https://pyqbank.com'},
+      ],
+      youtube:[
+        {title:'Physical Chemistry JEE — Batch 2024',channel:'Physics Wallah',topic:'Physical Chem',dur:'60 hrs',id:'pc_pw',url:'https://youtube.com/@PhysicsWallah'},
+        {title:'Organic Chemistry Masterclass',channel:'Vineet Khatri',topic:'Organic',dur:'80 hrs',id:'oc_vk',url:'https://youtube.com/results?search_query=Vineet+Khatri+Organic+Chemistry+JEE'},
+        {title:'Inorganic Chemistry Complete — JEE',channel:'VKP Chemistry',topic:'Inorganic',dur:'45 hrs',id:'ic_vkp',url:'https://youtube.com/results?search_query=JEE+Inorganic+Chemistry+complete'},
+        {title:'Coordination Chemistry Deep Dive',channel:'Unacademy JEE',topic:'Coordination',dur:'10 hrs',id:'cc_una',url:'https://youtube.com/@UnacademyJEEEnglish'},
+      ]
+    },
+    Mathematics: {
+      chapters:[
+        {n:'Calculus — Limits, Derivatives & Integrals',w:'high',notes:[
+          {title:'Limits & Continuity — Master Notes',src:'Cengage',url:'https://cengageasia.com'},
+          {title:'Integral Calculus Formula Sheet',src:'Allen',url:'https://allen.ac.in'},
+          {title:'Differential Calculus Notes PDF',src:'Physics Wallah',url:'https://pw.live'}]},
+        {n:'Coordinate Geometry — Circles & Conics',w:'high',notes:[
+          {title:'Conic Sections Complete Notes',src:'SL Loney Summary',url:'https://amazon.in'},
+          {title:'Circles & Parabola Quick Notes',src:'Resonance',url:'https://resonance.ac.in'}]},
+        {n:'Algebra — Complex Numbers & Matrices',w:'high',notes:[
+          {title:'Complex Numbers Masterclass Notes',src:'Arihant',url:'https://arihantbooks.com'},
+          {title:'Matrices & Determinants Notes',src:'Allen',url:'https://allen.ac.in'}]},
+        {n:'Probability & Statistics',w:'med',notes:[
+          {title:'Probability — Bayes Theorem & Distributions',src:'Vedantu',url:'https://vedantu.com'}]},
+        {n:'Trigonometry & Inverse Trig',w:'med',notes:[
+          {title:'Trigonometry Formula Compilation',src:'Allen',url:'https://allen.ac.in'}]},
+        {n:'3D Geometry & Vectors',w:'med',notes:[
+          {title:'3D Geometry & Vectors Short Notes',src:'Unacademy',url:'https://unacademy.com'}]},
+        {n:'Permutations & Combinations',w:'low',notes:[
+          {title:'P&C Complete Notes',src:'Cengage',url:'https://cengageasia.com'}]},
+        {n:'Mathematical Induction',w:'low',notes:[
+          {title:'Mathematical Induction One-page',src:'NCERT',url:'https://ncert.nic.in'}]}
+      ],
+      pyqs:[
+        {yr:'2024',q:30,title:'JEE Mains 2024 Maths — All Shifts',tags:['solutions','detailed'],url:'https://jeemain.nta.ac.in'},
+        {yr:'2023',q:28,title:'Calculus PYQs 2017-2023',tags:['calculus','topicwise'],url:'https://pyqbank.com'},
+        {yr:'2022',q:32,title:'JEE Advanced 2022 Mathematics',tags:['advanced','integer type'],url:'https://jeeadv.ac.in'},
+        {yr:'2021',q:27,title:'Algebra & Co-ord Geo PYQs',tags:['algebra','coordinate'],url:'https://pyqbank.com'},
+      ],
+      youtube:[
+        {title:'Complete Mathematics JEE 2025 Batch',channel:'Physics Wallah',topic:'Full Maths',dur:'200 hrs',id:'maths_pw',url:'https://youtube.com/@PhysicsWallah'},
+        {title:'Calculus — JEE Level Problems',channel:'Mohit Tyagi',topic:'Calculus',dur:'50 hrs',id:'calc_mt',url:'https://youtube.com/results?search_query=Mohit+Tyagi+Calculus+JEE'},
+        {title:'Coordinate Geometry Masterclass',channel:'Etoos India',topic:'Co-ord Geo',dur:'35 hrs',id:'cg_etoos',url:'https://youtube.com/results?search_query=JEE+Coordinate+Geometry+masterclass'},
+        {title:'Algebra Complete — Complex to Matrices',channel:'Unacademy JEE',topic:'Algebra',dur:'40 hrs',id:'alg_una',url:'https://youtube.com/@UnacademyJEEEnglish'},
+      ]
+    }
+  },
+  NEET: {
+    Biology: {
+      chapters:[
+        {n:'Human Physiology — Digestion, Neural Control',w:'high',notes:[
+          {title:'Human Physiology Complete Notes',src:'NCERT Fingertips',url:'https://mtg.in'},
+          {title:'Nervous System Detailed Notes',src:'Aakash',url:'https://aakash.ac.in'},
+          {title:'Digestive System Diagrams + Notes',src:'Allen Medical',url:'https://allen.ac.in'}]},
+        {n:'Genetics & Evolution',w:'high',notes:[
+          {title:'Genetics & Molecular Biology Notes',src:'Trueman Biology',url:'https://truemanbooks.com'},
+          {title:'Evolution — Short Revision Notes',src:'Physics Wallah Medical',url:'https://pw.live'}]},
+        {n:'Plant Physiology — Photosynthesis',w:'high',notes:[
+          {title:'Photosynthesis Complete Notes + Diagrams',src:'NCERT',url:'https://ncert.nic.in'},
+          {title:'Plant Growth & Hormones Short Notes',src:'Vedantu Medical',url:'https://vedantu.com'}]},
+        {n:'Cell Biology — Cell Cycle & Biomolecules',w:'med',notes:[
+          {title:'Cell Division — Mitosis & Meiosis Notes',src:'Aakash',url:'https://aakash.ac.in'},
+          {title:'Biomolecules — Proteins, Carbs, Lipids',src:'Allen Medical',url:'https://allen.ac.in'}]},
+        {n:'Reproduction',w:'med',notes:[
+          {title:'Human Reproduction Complete Notes',src:'NCERT + Notes',url:'https://ncert.nic.in'}]},
+        {n:'Ecology — Ecosystems & Biodiversity',w:'med',notes:[
+          {title:'Ecology Full Chapter Notes',src:'MTG',url:'https://mtg.in'}]},
+        {n:'Structural Organisation',w:'low',notes:[
+          {title:'Morphology of Flowering Plants Notes',src:'NCERT',url:'https://ncert.nic.in'}]},
+        {n:'Biological Classification',w:'low',notes:[
+          {title:'5 Kingdom Classification Notes',src:'Quick Rev',url:'https://pw.live'}]}
+      ],
+      pyqs:[
+        {yr:'2024',q:50,title:'NEET 2024 Biology — Complete Paper',tags:['solved','analysis'],url:'https://neet.nta.nic.in'},
+        {yr:'2023',q:50,title:'NEET 2023 Biology Chapterwise',tags:['chapterwise','detailed'],url:'https://neet.nta.nic.in'},
+        {yr:'2022',q:50,title:'NEET 2022 Biology — All Sets',tags:['all sets','botany+zoo'],url:'https://neet.nta.nic.in'},
+        {yr:'2010-21',q:500,title:'12-Year Chapterwise Biology PYQs',tags:['mega compilation','topicwise'],url:'https://pyqbank.com'},
+      ],
+      youtube:[
+        {title:'Biology NEET 2025 — Complete Batch',channel:'Physics Wallah Medical',topic:'Full Biology',dur:'300 hrs',id:'bio_pw',url:'https://youtube.com/@PhysicsWallahMedical'},
+        {title:'Human Physiology — NEET Masterclass',channel:'Dr. Anand Mani',topic:'Physiology',dur:'50 hrs',id:'phys_anand',url:'https://youtube.com/results?search_query=NEET+Human+Physiology+masterclass'},
+        {title:'Genetics Deep Dive — Mendel to Molecular',channel:'Vedantu NEET',topic:'Genetics',dur:'25 hrs',id:'gen_ved',url:'https://youtube.com/@VedantuNEET'},
+        {title:'Plant Kingdom & Diversity',channel:'Unacademy NEET',topic:'Botany',dur:'20 hrs',id:'plant_una',url:'https://youtube.com/results?search_query=NEET+Plant+Kingdom+Unacademy'},
+        {title:'Ecology & Environment — Complete',channel:'Aakash NEET',topic:'Ecology',dur:'15 hrs',id:'eco_aa',url:'https://youtube.com/results?search_query=NEET+Ecology+Aakash'},
+      ]
+    },
+    Physics:{
+      chapters:[
+        {n:'Mechanics — NLM, Work-Energy, Rotational',w:'high',notes:[{title:'Mechanics NEET Notes',src:'Allen Medical',url:'https://allen.ac.in'},{title:'NLM & Rotational Short Notes',src:'Aakash',url:'https://aakash.ac.in'}]},
+        {n:'Electrostatics & Current Electricity',w:'high',notes:[{title:'Electrostatics NEET Notes',src:'Physics Wallah',url:'https://pw.live'},{title:'Circuits & Kirchhoff Notes',src:'DC Pandey',url:'https://arihantbooks.com'}]},
+        {n:'Optics — Ray & Wave Optics',w:'med',notes:[{title:'Optics NEET Complete Notes',src:'Vedantu',url:'https://vedantu.com'}]},
+        {n:'Modern Physics & Semiconductors',w:'med',notes:[{title:'Modern Physics NEET Notes',src:'Allen',url:'https://allen.ac.in'}]},
+        {n:'Thermodynamics',w:'med',notes:[{title:'Thermodynamics NEET Notes',src:'Physics Wallah',url:'https://pw.live'}]},
+        {n:'Waves, Oscillations & Gravitation',w:'low',notes:[{title:'Waves & SHM NEET Notes',src:'Aakash',url:'https://aakash.ac.in'}]}
+      ],
+      pyqs:[
+        {yr:'2024',q:45,title:'NEET 2024 Physics Chapterwise',tags:['solved','trends'],url:'https://neet.nta.nic.in'},
+        {yr:'2023-20',q:150,title:'4-Year NEET Physics PYQs',tags:['compilation','chapterwise'],url:'https://pyqbank.com'},
+      ],
+      youtube:[
+        {title:'Physics NEET 2025 Batch',channel:'Physics Wallah Medical',topic:'Full Physics',dur:'120 hrs',id:'neet_phy_pw',url:'https://youtube.com/@PhysicsWallahMedical'},
+        {title:'NEET Physics Crash Course',channel:'Vedantu NEET',topic:'All Chapters',dur:'30 hrs',id:'neet_phy_ved',url:'https://youtube.com/@VedantuNEET'},
+      ]
+    },
+    Chemistry:{
+      chapters:[
+        {n:'Organic — Mechanisms & Functional Groups',w:'high',notes:[{title:'NEET Organic Chemistry Notes',src:'Allen Medical',url:'https://allen.ac.in'},{title:'Functional Groups Summary',src:'NCERT',url:'https://ncert.nic.in'}]},
+        {n:'Chemical Bonding',w:'high',notes:[{title:'Chemical Bonding NEET Notes',src:'Aakash',url:'https://aakash.ac.in'}]},
+        {n:'Biomolecules',w:'med',notes:[{title:'Biomolecules Complete Notes',src:'NCERT + Allen',url:'https://allen.ac.in'}]},
+        {n:'Coordination Compounds',w:'med',notes:[{title:'Coordination Chem NEET Notes',src:'VK Jaiswal',url:'https://amazon.in'}]},
+        {n:'Electrochemistry & Kinetics',w:'med',notes:[{title:'Electrochemistry NEET Notes',src:'Physics Wallah',url:'https://pw.live'}]},
+        {n:'Polymers & Daily Life',w:'low',notes:[{title:'Polymers & Chemicals in Daily Life',src:'NCERT',url:'https://ncert.nic.in'}]}
+      ],
+      pyqs:[
+        {yr:'2024',q:45,title:'NEET 2024 Chemistry Chapterwise',tags:['solved','analysis'],url:'https://neet.nta.nic.in'},
+        {yr:'2020-23',q:180,title:'Organic Chemistry NEET PYQs 2017-23',tags:['organic focus','topicwise'],url:'https://pyqbank.com'},
+      ],
+      youtube:[
+        {title:'NEET Chemistry Complete 2025',channel:'Physics Wallah Medical',topic:'Full Chemistry',dur:'150 hrs',id:'neet_chem_pw',url:'https://youtube.com/@PhysicsWallahMedical'},
+        {title:'Organic Chemistry for NEET',channel:'Arvind Arora',topic:'Organic',dur:'60 hrs',id:'oc_aa',url:'https://youtube.com/results?search_query=Arvind+Arora+Organic+Chemistry+NEET'},
+      ]
+    }
+  }
+};
+
+// Minimal fallback for exams without full SR data
+function getFallbackSR(examKey, subName, topics){
+  const ch = topics.map(t=>({
+    n:t.t, w:t.w,
+    notes:[
+      {title:`${t.t.split('—')[0].trim()} — Chapter Notes`,src:'Study Material',url:'https://google.com/search?q='+encodeURIComponent(t.t+' '+examKey+' notes')},
+      {title:`${t.t.split('—')[0].trim()} — Formula Sheet`,src:'Quick Revision',url:'https://google.com/search?q='+encodeURIComponent(t.t+' '+examKey+' formula')}
+    ]
+  }));
+  const pyqs=[
+    {yr:'2024',q:25,title:`${examKey} 2024 — ${subName} Questions`,tags:['solved','analysis'],url:'https://google.com/search?q='+encodeURIComponent(examKey+' '+subName+' PYQ 2024')},
+    {yr:'2023',q:22,title:`${examKey} 2023 — ${subName} Chapterwise`,tags:['chapterwise'],url:'https://google.com/search?q='+encodeURIComponent(examKey+' '+subName+' PYQ 2023')},
+    {yr:'2022-20',q:65,title:`3-Year ${subName} PYQ Compilation`,tags:['compilation','topicwise'],url:'https://google.com/search?q='+encodeURIComponent(examKey+' '+subName+' chapterwise PYQ')}
+  ];
+  const yt=[
+    {title:`${subName} Complete — ${examKey} 2025`,channel:'Physics Wallah',topic:'Full Syllabus',dur:'50+ hrs',id:'yt1',url:'https://youtube.com/results?search_query='+encodeURIComponent(subName+' '+examKey+' complete')},
+    {title:`${subName} Crash Course — ${examKey}`,channel:'Unacademy',topic:'Quick Revision',dur:'10 hrs',id:'yt2',url:'https://youtube.com/results?search_query='+encodeURIComponent(subName+' '+examKey+' crash course')},
+    {title:`${subName} PYQ Solutions — ${examKey}`,channel:'Vedantu',topic:'PYQ',dur:'8 hrs',id:'yt3',url:'https://youtube.com/results?search_query='+encodeURIComponent(subName+' '+examKey+' PYQ solutions')},
+  ];
+  return {chapters:ch, pyqs, youtube:yt};
+}
+
+/* ═══════════════════
+   EXAM DATA
+═══════════════════ */
+const ED = {
+  JEE:{full:'Joint Entrance Examination',cat:'Engineering',icon:'JEE',color:'#378ADD',
+    stats:[{l:'Total Marks',v:'300',s:'JEE Mains'},{l:'Questions',v:'90',s:'MCQ + Numerical'},{l:'Duration',v:'3 hrs',s:'Per session'},{l:'Attempts',v:'6',s:'Lifetime (Mains)'}],
+    pills:[{t:'Engineering',c:'blue'},{t:'Class 11-12',c:'green'},{t:'Online+Offline',c:'amber'},{t:'All India',c:'blue'}],
+    subjects:[
+      {n:'Physics',i:'⚛',bg:'rgba(55,138,221,0.13)',m:'100 marks',topics:[{t:'Mechanics — Laws of Motion, Work & Energy',w:'high'},{t:'Electrostatics & Current Electricity',w:'high'},{t:'Optics — Ray & Wave Optics',w:'high'},{t:'Modern Physics — Photoelectric, Nuclear',w:'med'},{t:'Thermodynamics & Kinetic Theory',w:'med'},{t:'Magnetic Effects of Current',w:'med'},{t:'Waves & Oscillations',w:'low'},{t:'Fluid Mechanics & Properties',w:'low'}]},
+      {n:'Chemistry',i:'🧪',bg:'rgba(29,158,117,0.11)',m:'100 marks',topics:[{t:'Organic — Reaction Mechanisms, Named Rxns',w:'high'},{t:'Chemical Bonding & Molecular Structure',w:'high'},{t:'Coordination Compounds',w:'high'},{t:'Electrochemistry',w:'med'},{t:'Thermodynamics & Equilibrium',w:'med'},{t:'p-Block & d-Block Elements',w:'med'},{t:'Surface Chemistry & States of Matter',w:'low'},{t:'Environmental Chemistry',w:'low'}]},
+      {n:'Mathematics',i:'∑',bg:'rgba(239,159,39,0.1)',m:'100 marks',topics:[{t:'Calculus — Limits, Derivatives, Integrals',w:'high'},{t:'Coordinate Geometry — Circles, Conics',w:'high'},{t:'Algebra — Complex Numbers, Matrices',w:'high'},{t:'Probability & Statistics',w:'med'},{t:'Trigonometry & Inverse Trig',w:'med'},{t:'3D Geometry & Vectors',w:'med'},{t:'Permutations & Combinations',w:'low'},{t:'Mathematical Induction & Reasoning',w:'low'}]}
+    ]},
+  NEET:{full:'National Eligibility cum Entrance Test',cat:'Medical',icon:'NEET',color:'#1D9E75',
+    stats:[{l:'Total Marks',v:'720',s:'180 questions'},{l:'Questions',v:'180',s:'MCQ only'},{l:'Duration',v:'3h 20m',s:'Single session'},{l:'Marking',v:'+4 / -1',s:'Correct/Wrong'}],
+    pills:[{t:'Medical',c:'green'},{t:'Biology-Heavy',c:'green'},{t:'Offline Only',c:'amber'},{t:'All India',c:'blue'}],
+    subjects:[
+      {n:'Biology',i:'🧬',bg:'rgba(29,158,117,0.11)',m:'360 marks (50%)',topics:[{t:'Human Physiology — Digestion, Neural Control',w:'high'},{t:'Genetics & Evolution — Mendel, Molecular Basis',w:'high'},{t:'Plant Physiology — Photosynthesis',w:'high'},{t:'Cell Biology — Cell Cycle, Biomolecules',w:'med'},{t:'Reproduction — Flowering Plants & Human',w:'med'},{t:'Ecology — Ecosystems, Biodiversity',w:'med'},{t:'Structural Organisation',w:'low'},{t:'Biological Classification',w:'low'}]},
+      {n:'Physics',i:'⚛',bg:'rgba(55,138,221,0.13)',m:'180 marks',topics:[{t:'Mechanics — NLM, Work-Energy, Rotational',w:'high'},{t:'Electrostatics & Current Electricity',w:'high'},{t:'Optics — Ray & Wave Optics',w:'med'},{t:'Modern Physics & Semiconductors',w:'med'},{t:'Thermodynamics & Kinetic Theory',w:'med'},{t:'Waves, Oscillations & Gravitation',w:'low'}]},
+      {n:'Chemistry',i:'🧪',bg:'rgba(239,159,39,0.1)',m:'180 marks',topics:[{t:'Organic — Mechanisms, Functional Groups',w:'high'},{t:'Chemical Bonding & Structure',w:'high'},{t:'Biomolecules — Carbohydrates, Proteins, DNA',w:'med'},{t:'Coordination & d-f Block Elements',w:'med'},{t:'Electrochemistry & Chemical Kinetics',w:'med'},{t:'Polymers & Chemistry in Daily Life',w:'low'}]}
+    ]},
+  NDA:{full:'National Defence Academy Examination',cat:'Defence',icon:'NDA',color:'#E24B4A',
+    stats:[{l:'Total Marks',v:'900',s:'Written exam'},{l:'Papers',v:'2',s:'Maths + GAT'},{l:'Duration',v:'5 hrs',s:'2.5 hrs each'},{l:'Eligibility',v:'12th Pass',s:'17–19.5 years'}],
+    pills:[{t:'Defence',c:'red'},{t:'UPSC Conducted',c:'amber'},{t:'Offline Only',c:'amber'},{t:'Male + Female',c:'blue'}],
+    subjects:[
+      {n:'Mathematics',i:'∑',bg:'rgba(239,159,39,0.1)',m:'300 marks',topics:[{t:'Algebra — Complex Numbers, Quadratic, Matrices',w:'high'},{t:'Trigonometry — Identities, Inverse Functions',w:'high'},{t:'Calculus — Differentiation & Integration',w:'high'},{t:'Statistics & Probability',w:'med'},{t:'Analytical Geometry — 2D & 3D',w:'med'},{t:'Vector Algebra',w:'med'},{t:'Differential Equations',w:'low'},{t:'Set Theory & Relations',w:'low'}]},
+      {n:'General Ability — English',i:'📖',bg:'rgba(55,138,221,0.13)',m:'200 marks',topics:[{t:'Grammar — Tenses, Voice, Narration, Clauses',w:'high'},{t:'Vocabulary — Synonyms, Antonyms, Idioms',w:'high'},{t:'Reading Comprehension',w:'med'},{t:'Spotting Errors & Sentence Improvement',w:'med'},{t:'Fill in the Blanks',w:'low'}]},
+      {n:'General Knowledge',i:'🌐',bg:'rgba(29,158,117,0.11)',m:'400 marks',topics:[{t:'Physics, Chemistry, Biology — General Science',w:'high'},{t:'History of India & Freedom Movement',w:'high'},{t:'Geography — India & World',w:'high'},{t:'Current Events & Defence News',w:'med'},{t:'Indian Polity & Constitution',w:'med'},{t:'Economics — Basic Concepts',w:'low'}]}
+    ]},
+  Engineering:{full:'Engineering Admissions — JoSAA Counselling',cat:'Engineering',icon:'ENG',color:'#378ADD',
+    stats:[{l:'Basis',v:'JEE',s:'Mains + Advanced'},{l:'Institutes',v:'100+',s:'NITs, IIITs, GFTIs'},{l:'Branches',v:'50+',s:'UG Engineering'},{l:'Rounds',v:'6',s:'Counselling rounds'}],
+    pills:[{t:'Counselling',c:'blue'},{t:'JoSAA Portal',c:'blue'},{t:'Seat Allotment',c:'green'},{t:'Choice Filling',c:'amber'}],
+    subjects:[
+      {n:'Computer Science Engineering',i:'💻',bg:'rgba(55,138,221,0.13)',m:'Most Popular Branch',topics:[{t:'Data Structures & Algorithms',w:'high'},{t:'Operating Systems & DBMS',w:'high'},{t:'Computer Networks & Architecture',w:'med'},{t:'Programming — C, C++, Java, Python',w:'med'},{t:'Theory of Computation & Compilers',w:'low'}]},
+      {n:'Mechanical Engineering',i:'⚙',bg:'rgba(239,159,39,0.1)',m:'Core Branch',topics:[{t:'Thermodynamics & Heat Transfer',w:'high'},{t:'Fluid Mechanics & Machinery',w:'high'},{t:'Strength of Materials & Machine Design',w:'med'},{t:'Manufacturing Processes',w:'med'},{t:'Theory of Machines',w:'low'}]},
+      {n:'Electronics & Communication',i:'📡',bg:'rgba(29,158,117,0.11)',m:'Core Branch',topics:[{t:'Digital & Analog Electronics',w:'high'},{t:'Signals & Systems, Control Systems',w:'high'},{t:'Electromagnetic Theory',w:'med'},{t:'Communication Systems',w:'med'},{t:'VLSI & Embedded Systems',w:'low'}]},
+      {n:'Civil Engineering',i:'🏗',bg:'rgba(226,75,74,0.07)',m:'Core Branch',topics:[{t:'Structural Analysis & Design',w:'high'},{t:'Soil Mechanics & Geotechnical',w:'high'},{t:'Fluid Mechanics & Hydraulics',w:'med'},{t:'Surveying & Transportation',w:'med'},{t:'Environmental Engineering',w:'low'}]}
+    ]},
+  Medical:{full:'Medical Admissions — MCC Counselling (NEET-UG)',cat:'Medical',icon:'MED',color:'#1D9E75',
+    stats:[{l:'Basis',v:'NEET',s:'UG Score'},{l:'Colleges',v:'600+',s:'Govt + Private'},{l:'Seats',v:'1L+',s:'MBBS across India'},{l:'Rounds',v:'4',s:'AIQ + State'}],
+    pills:[{t:'MCC Counselling',c:'green'},{t:'15% AIQ',c:'green'},{t:'State Quota',c:'amber'},{t:'Deemed Private',c:'blue'}],
+    subjects:[
+      {n:'MBBS — Preclinical (Yr 1-2)',i:'🔬',bg:'rgba(29,158,117,0.11)',m:'Foundation Year',topics:[{t:'Anatomy — Gross, Neuroanatomy, Histology',w:'high'},{t:'Physiology — Systems, Biochemistry Basics',w:'high'},{t:'Biochemistry — Metabolism, Enzymes, Genetics',w:'high'},{t:'Community Medicine — Biostatistics',w:'med'}]},
+      {n:'MBBS — Paraclinical (Yr 2-3)',i:'🧫',bg:'rgba(55,138,221,0.13)',m:'Clinical Bridge',topics:[{t:'Pathology — General & Systemic',w:'high'},{t:'Microbiology — Bacteriology, Virology',w:'high'},{t:'Pharmacology — Drug Classes, Mechanisms',w:'high'},{t:'Forensic Medicine & Toxicology',w:'med'}]},
+      {n:'MBBS — Clinical (Yr 3-5)',i:'🏥',bg:'rgba(239,159,39,0.1)',m:'Core Clinical',topics:[{t:'Internal Medicine — Cardiology, Pulmonology',w:'high'},{t:'Surgery — General & Orthopedics',w:'high'},{t:'Obstetrics & Gynaecology',w:'med'},{t:'Pediatrics & Ophthalmology',w:'med'},{t:'ENT, Psychiatry, Radiology',w:'low'}]}
+    ]},
+  GATE:{full:'Graduate Aptitude Test in Engineering',cat:'Postgraduate',icon:'GATE',color:'#EF9F27',
+    stats:[{l:'Total Marks',v:'100',s:'65 questions'},{l:'Duration',v:'3 hrs',s:'Online CBT'},{l:'Score Valid',v:'3 years',s:'From result'},{l:'Uses',v:'M.Tech + PSU',s:'IITs, DRDO, BARC...'}],
+    pills:[{t:'Postgraduate',c:'amber'},{t:'IIT Conducted',c:'amber'},{t:'Online CBT',c:'blue'},{t:'PSU Recruitment',c:'green'}],
+    subjects:[
+      {n:'General Aptitude',i:'🧠',bg:'rgba(239,159,39,0.1)',m:'15 marks',topics:[{t:'Verbal Ability — Vocabulary, Grammar, RC',w:'high'},{t:'Quantitative Aptitude — Arithmetic, Algebra',w:'high'},{t:'Analytical Reasoning & Data Interpretation',w:'med'},{t:'Spatial & Numerical Estimation',w:'low'}]},
+      {n:'Engineering Mathematics',i:'∑',bg:'rgba(55,138,221,0.13)',m:'13 marks',topics:[{t:'Linear Algebra — Matrices, Eigen Values',w:'high'},{t:'Calculus — Multivariable, Transforms',w:'high'},{t:'Differential Equations',w:'med'},{t:'Probability & Statistics',w:'med'},{t:'Numerical Methods & Complex Analysis',w:'low'}]},
+      {n:'Core Technical Subject',i:'⚙',bg:'rgba(29,158,117,0.11)',m:'72 marks',topics:[{t:'Data Structures, Algorithms, OS, DBMS (CS)',w:'high'},{t:'Digital Circuits, Signals, Control (EC)',w:'high'},{t:'Thermodynamics, Fluid Mechanics, SOM (ME)',w:'high'},{t:'Structural Analysis, Geotechnical (CE)',w:'high'},{t:'Networks, Compiler Design, TOC (CS)',w:'med'},{t:'Analog Electronics, Electromagnetics (EC)',w:'med'}]}
+    ]},
+  UPSC:{full:'Union Public Service Commission — Civil Services',cat:'Civil Services',icon:'UPSC',color:'#7F77DD',
+    stats:[{l:'Stages',v:'3',s:'Pre → Mains → Interview'},{l:'Total Marks',v:'2025',s:'Mains + Interview'},{l:'Full Cycle',v:'1 year',s:'Approximately'},{l:'Vacancies',v:'~900',s:'IAS/IPS/IFS/IRS'}],
+    pills:[{t:'Civil Services',c:'blue'},{t:'3-Stage Exam',c:'amber'},{t:'Most Competitive',c:'red'},{t:'Optional Subject',c:'green'}],
+    subjects:[
+      {n:'Prelims GS Paper 1',i:'🌍',bg:'rgba(55,138,221,0.13)',m:'200 marks',topics:[{t:'History — Ancient, Medieval & Modern India',w:'high'},{t:'Indian Polity & Governance — Constitution',w:'high'},{t:'Geography — Physical, Human, Economic',w:'high'},{t:'Current Affairs — National & International',w:'high'},{t:'Economy — Basics, Budget, Banking',w:'med'},{t:'Environment & Ecology — Biodiversity',w:'med'},{t:'Science & Technology Developments',w:'low'}]},
+      {n:'Prelims CSAT Paper 2',i:'🧮',bg:'rgba(239,159,39,0.1)',m:'200 marks (qualifying)',topics:[{t:'Reading Comprehension & Verbal Logic',w:'high'},{t:'Quantitative Aptitude & DI',w:'high'},{t:'Logical Reasoning & Analytical Ability',w:'med'},{t:'Decision Making & Problem Solving',w:'med'}]},
+      {n:'Mains — General Studies 1-4',i:'📜',bg:'rgba(127,119,221,0.12)',m:'1000 marks',topics:[{t:'GS1: Indian Heritage, Society, World Geography',w:'high'},{t:'GS2: Governance, Constitution, IR',w:'high'},{t:'GS3: Economy, Technology, Disaster Mgmt',w:'high'},{t:'GS4: Ethics, Integrity — Case Studies',w:'high'},{t:'Essay Paper — 2 essays',w:'med'}]},
+      {n:'Optional Subject',i:'📚',bg:'rgba(29,158,117,0.11)',m:'500 marks',topics:[{t:'History / Geography / Pol Science (popular)',w:'high'},{t:'Anthropology / Sociology / Pub Admin',w:'high'},{t:'Literature Optional — own language',w:'med'},{t:'Science Optionals',w:'med'},{t:'Law / Management / Commerce',w:'low'}]}
+    ]},
+  MBA:{full:'Master of Business Administration — CAT / XAT / GMAT',cat:'Management',icon:'MBA',color:'#D4537E',
+    stats:[{l:'CAT Scale',v:'~160',s:'Scaled score'},{l:'Questions',v:'66',s:'CAT exam'},{l:'Duration',v:'2 hrs',s:'CAT exam'},{l:'IIMs',v:'21',s:'Across India'}],
+    pills:[{t:'Management',c:'blue'},{t:'CAT + XAT',c:'amber'},{t:'GD/PI Round',c:'green'},{t:'Work Exp Preferred',c:'amber'}],
+    subjects:[
+      {n:'Quantitative Aptitude (QA)',i:'∑',bg:'rgba(239,159,39,0.1)',m:'~26 questions',topics:[{t:'Arithmetic — Percentages, Profit-Loss, TSD, TW',w:'high'},{t:'Algebra — Equations, Functions, Inequalities',w:'high'},{t:'Geometry — Mensuration, Coordinate, Trigonometry',w:'high'},{t:'Number System — Divisibility, Remainders',w:'med'},{t:'Permutations, Combinations & Probability',w:'med'},{t:'Progressions & Series',w:'low'}]},
+      {n:'Verbal Ability & RC (VARC)',i:'📖',bg:'rgba(55,138,221,0.13)',m:'~24 questions',topics:[{t:'Reading Comprehension — Dense/Abstract Passages',w:'high'},{t:'Para Jumbles — Sentence Ordering',w:'high'},{t:'Para Summary & Out-of-Context Sentences',w:'high'},{t:'Critical Reasoning & Inference',w:'med'},{t:'Vocabulary in Context',w:'low'}]},
+      {n:'Data Interpretation & LR (DILR)',i:'📊',bg:'rgba(29,158,117,0.11)',m:'~16 questions',topics:[{t:'Data Interpretation — Tables, Bar, Pie, Mixed',w:'high'},{t:'Logical Reasoning — Arrangements, Grids',w:'high'},{t:'Games, Tournaments & Scheduling',w:'high'},{t:'Blood Relations & Direction Sense',w:'med'},{t:'Binary Logic & Set Theory',w:'med'},{t:'Networks & Venn Diagrams',w:'low'}]}
+    ]}
+};
+
+/* ═══════════════════
+   UTILS
+═══════════════════ */
+function load(){
+  try{resources=JSON.parse(localStorage.getItem(STORE))||[];}catch(e){resources=[];}
+  if(!resources.length){
+    resources=[
+      {id:uid(),title:'JEE',url:'https://jeemain.nta.ac.in',category:'Engineering',tags:['physics','chemistry','maths'],important:true,summary:'Joint Entrance Examination — gateway to IITs, NITs, and IIITs.'},
+      {id:uid(),title:'NEET',url:'https://neet.nta.nic.in',category:'Medical',tags:['biology','chemistry','physics'],important:true,summary:'National Eligibility cum Entrance Test for MBBS and BDS admissions.'},
+      {id:uid(),title:'NDA',url:'https://upsc.gov.in/examinations/active-examination',category:'Defence',tags:['maths','gat','ssb'],important:false,summary:'National Defence Academy exam for Army, Navy, and Air Force after Class 12.'},
+      {id:uid(),title:'Engineering',url:'https://josaa.nic.in',category:'Engineering',tags:['counselling','nit','seat'],important:false,summary:'JoSAA counselling for engineering seat allotment in NITs, IIITs, and GFTIs.'},
+      {id:uid(),title:'Medical',url:'https://mcc.nic.in',category:'Medical',tags:['mbbs','bds','counselling'],important:false,summary:'Medical Counselling Committee for NEET-based MBBS admissions across India.'},
+      {id:uid(),title:'GATE',url:'https://gate2025.iitr.ac.in',category:'Postgraduate',tags:['mtech','psu','engineering'],important:true,summary:'Graduate Aptitude Test in Engineering for M.Tech admissions and PSU recruitment.'},
+      {id:uid(),title:'UPSC',url:'https://upsc.gov.in',category:'Civil Services',tags:['ias','ips','prelims','mains'],important:true,summary:'Union Public Service Commission — most prestigious civil services exam in India.'},
+      {id:uid(),title:'MBA',url:'https://iimcat.ac.in',category:'Management',tags:['cat','iim','mba'],important:false,summary:'CAT portal for MBA admissions to IIMs and top business schools.'},
+    ];
+    save();
+  }
+}
+function save(){localStorage.setItem(STORE,JSON.stringify(resources));}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+/* ═══════════════════
+   ENGINEERING DEGREE DATA
+═══════════════════ */
+const ENG_DEGREES = {
+  BTech: {
+    name: 'B.Tech',
+    full: 'Bachelor of Technology',
+    icon: 'B.T',
+    color: '#378ADD',
+    desc: '4-year undergraduate engineering degree. Entry via JEE Mains/Advanced through JoSAA counselling into NITs, IITs, IIITs, and GFTIs.',
+    tags: [{t:'4 Years',c:'blue'},{t:'JEE Based',c:'green'},{t:'UG Degree',c:'amber'},{t:'JoSAA Counselling',c:'blue'}],
+    stats: [{l:'Duration',v:'4 Yrs',s:'8 Semesters'},{l:'Entry',v:'JEE',s:'Mains + Advanced'},{l:'Institutes',v:'100+',s:'NITs/IITs/IIITs'},{l:'Branches',v:'30+',s:'Disciplines'}],
+    branches: [
+      {n:'Computer Science Engineering',i:'💻',bg:'rgba(55,138,221,0.13)',m:'Highest Demand Branch',
+        topics:[{t:'Data Structures & Algorithms',w:'high'},{t:'Operating Systems & DBMS',w:'high'},{t:'Computer Networks & Architecture',w:'high'},{t:'Object Oriented Programming — Java, C++',w:'med'},{t:'Theory of Computation & Compiler Design',w:'med'},{t:'Software Engineering & System Design',w:'med'},{t:'Web Development & Cloud Computing',w:'low'},{t:'Artificial Intelligence & Machine Learning',w:'low'}]},
+      {n:'Mechanical Engineering',i:'⚙',bg:'rgba(239,159,39,0.1)',m:'Core Branch',
+        topics:[{t:'Engineering Mechanics & Dynamics',w:'high'},{t:'Thermodynamics & Heat Transfer',w:'high'},{t:'Fluid Mechanics & Turbomachinery',w:'high'},{t:'Strength of Materials & Machine Design',w:'med'},{t:'Manufacturing Processes & Metrology',w:'med'},{t:'Theory of Machines & Vibrations',w:'med'},{t:'Robotics & Automation',w:'low'},{t:'Finite Element Analysis',w:'low'}]},
+      {n:'Electronics & Communication',i:'📡',bg:'rgba(29,158,117,0.11)',m:'Core Branch',
+        topics:[{t:'Digital Electronics & Logic Design',w:'high'},{t:'Analog Electronics — BJT, MOSFET Circuits',w:'high'},{t:'Signals, Systems & Control',w:'high'},{t:'Electromagnetic Theory & Microwave',w:'med'},{t:'Communication Systems — Analog & Digital',w:'med'},{t:'VLSI Design & Embedded Systems',w:'med'},{t:'Digital Signal Processing',w:'low'},{t:'Optical Fibre & Satellite Communication',w:'low'}]},
+      {n:'Electrical Engineering',i:'⚡',bg:'rgba(239,159,39,0.13)',m:'Core Branch',
+        topics:[{t:'Circuit Theory — KVL, KCL, Network Theorems',w:'high'},{t:'Electrical Machines — DC, Induction, Synchronous',w:'high'},{t:'Power Systems — Generation, Transmission, Protection',w:'high'},{t:'Control Systems — Classical & Modern',w:'med'},{t:'Power Electronics — Converters, Inverters',w:'med'},{t:'Electromagnetic Field Theory',w:'med'},{t:'Measurements & Instrumentation',w:'low'},{t:'High Voltage Engineering & Switchgear',w:'low'}]},
+      {n:'Electrical & Instrumentation Engineering',i:'🔌',bg:'rgba(127,119,221,0.13)',m:'Specialised Branch',
+        topics:[{t:'Process Instrumentation & Transducers',w:'high'},{t:'Control Systems — PID, Digital, Adaptive',w:'high'},{t:'Industrial Automation & PLC/SCADA',w:'high'},{t:'Electrical Machines & Drives',w:'med'},{t:'Signal Conditioning & Data Acquisition',w:'med'},{t:'Power Electronics for Drive Systems',w:'med'},{t:'Biomedical Instrumentation',w:'low'},{t:'Fibre Optic & Smart Sensors',w:'low'}]},
+      {n:'Civil Engineering',i:'🏗',bg:'rgba(226,75,74,0.08)',m:'Core Branch',
+        topics:[{t:'Structural Analysis — Beams, Frames, Trusses',w:'high'},{t:'RCC & Steel Structure Design',w:'high'},{t:'Soil Mechanics & Foundation Engineering',w:'high'},{t:'Fluid Mechanics & Hydraulics',w:'med'},{t:'Transportation & Highway Engineering',w:'med'},{t:'Surveying & Geomatics',w:'med'},{t:'Environmental Engineering & Waste Management',w:'low'},{t:'Construction Management & Estimation',w:'low'}]},
+      {n:'Information Technology',i:'🖥',bg:'rgba(55,138,221,0.10)',m:'CS-Adjacent Branch',
+        topics:[{t:'Data Structures & Algorithms',w:'high'},{t:'Database Management Systems',w:'high'},{t:'Web Technologies — Full Stack',w:'high'},{t:'Cybersecurity & Cryptography',w:'med'},{t:'Cloud Computing & DevOps',w:'med'},{t:'Mobile Application Development',w:'med'},{t:'Data Science & Analytics',w:'low'},{t:'Internet of Things',w:'low'}]},
+      {n:'Chemical Engineering',i:'🧪',bg:'rgba(29,158,117,0.09)',m:'Core Branch',
+        topics:[{t:'Fluid Flow & Momentum Transfer',w:'high'},{t:'Heat & Mass Transfer Operations',w:'high'},{t:'Chemical Reaction Engineering',w:'high'},{t:'Process Control & Instrumentation',w:'med'},{t:'Thermodynamics of Chemical Processes',w:'med'},{t:'Separation Processes — Distillation, Absorption',w:'med'},{t:'Plant Design & Economics',w:'low'},{t:'Safety & Environmental Engineering',w:'low'}]}
+    ]
+  },
+  MTech: {
+    name: 'M.Tech',
+    full: 'Master of Technology',
+    icon: 'M.T',
+    color: '#EF9F27',
+    desc: '2-year postgraduate engineering degree. Entry via GATE score into IITs, NITs, and PSUs. Highly valued for research and senior engineering roles.',
+    tags: [{t:'2 Years',c:'amber'},{t:'GATE Based',c:'amber'},{t:'PG Degree',c:'green'},{t:'PSU Gateway',c:'blue'}],
+    stats: [{l:'Duration',v:'2 Yrs',s:'4 Semesters'},{l:'Entry',v:'GATE',s:'Score based'},{l:'Institutes',v:'IITs/NITs',s:'Top colleges'},{l:'Stipend',v:'₹12,400/mo',s:'GATE Scholars'}],
+    branches: [
+      {n:'M.Tech — Computer Science & Engineering',i:'💻',bg:'rgba(55,138,221,0.13)',m:'Most Applied Specialisation',
+        topics:[{t:'Advanced Algorithms & Complexity Theory',w:'high'},{t:'Machine Learning & Deep Learning',w:'high'},{t:'Distributed Systems & Cloud Architecture',w:'high'},{t:'Advanced Database & Big Data Systems',w:'med'},{t:'Computer Vision & NLP',w:'med'},{t:'Compiler Design & Program Analysis',w:'med'},{t:'Research Methodology & Thesis',w:'low'}]},
+      {n:'M.Tech — VLSI Design & Embedded Systems',i:'⚡',bg:'rgba(239,159,39,0.12)',m:'Electronics Specialisation',
+        topics:[{t:'Digital IC Design — CMOS, Standard Cell',w:'high'},{t:'FPGA Programming — Verilog / VHDL',w:'high'},{t:'Embedded Systems — ARM, RTOS',w:'high'},{t:'Low Power & Mixed Signal Design',w:'med'},{t:'DFT, Verification & Validation',w:'med'},{t:'System on Chip (SoC) Design',w:'med'},{t:'Semiconductor Devices Physics',w:'low'}]},
+      {n:'M.Tech — Power Systems & Power Electronics',i:'⚡',bg:'rgba(239,159,39,0.13)',m:'Electrical Specialisation',
+        topics:[{t:'Advanced Power Systems — Stability & Control',w:'high'},{t:'Renewable Energy — Solar, Wind Integration',w:'high'},{t:'Power Electronics — Multilevel Converters',w:'high'},{t:'Smart Grid & FACTS Devices',w:'med'},{t:'High Voltage Engineering',w:'med'},{t:'Electric Vehicles & Drives',w:'med'},{t:'HVDC Transmission',w:'low'}]},
+      {n:'M.Tech — Structural Engineering',i:'🏗',bg:'rgba(226,75,74,0.08)',m:'Civil Specialisation',
+        topics:[{t:'Advanced Structural Analysis — FEM',w:'high'},{t:'Earthquake Engineering & Seismic Design',w:'high'},{t:'Design of Special Structures',w:'high'},{t:'Concrete Technology & Advanced Materials',w:'med'},{t:'Wind Engineering & Structural Dynamics',w:'med'},{t:'Bridge Engineering',w:'low'}]},
+      {n:'M.Tech — Manufacturing & Industrial Engineering',i:'⚙',bg:'rgba(29,158,117,0.11)',m:'Mechanical Specialisation',
+        topics:[{t:'Advanced Manufacturing Processes',w:'high'},{t:'CNC, CAD/CAM & Rapid Prototyping',w:'high'},{t:'Operations Research & Supply Chain',w:'med'},{t:'Product Design & Development',w:'med'},{t:'Lean Manufacturing & Six Sigma',w:'med'},{t:'Industrial Robotics',w:'low'}]},
+      {n:'M.Tech — Data Science & AI',i:'🤖',bg:'rgba(55,138,221,0.10)',m:'Emerging Specialisation',
+        topics:[{t:'Statistical Machine Learning Theory',w:'high'},{t:'Deep Learning — CNN, RNN, Transformers',w:'high'},{t:'Big Data Engineering — Spark, Hadoop',w:'high'},{t:'Reinforcement Learning',w:'med'},{t:'MLOps & Model Deployment',w:'med'},{t:'Computer Vision & Generative AI',w:'med'},{t:'Research & Publication',w:'low'}]}
+    ]
+  }
+};
+
+/* ═══════════════════
+   SR DATA for new Engineering branches
+═══════════════════ */
+SR['BTech'] = SR['BTech'] || {};
+SR['MTech'] = SR['MTech'] || {};
+
+SR['BTech']['Electrical Engineering'] = {
+  chapters:[
+    {n:'Circuit Theory — KVL, KCL, Network Theorems',w:'high',notes:[
+      {title:'Circuit Theory Complete Notes — DC & AC',src:'Made Easy',url:'https://madeeasy.in'},
+      {title:'Network Analysis — Thevenin, Norton, Superposition',src:'Schaum Series',url:'https://amazon.in'},
+      {title:'Two-Port Networks & Filters Notes',src:'NPTEL IIT',url:'https://nptel.ac.in'}]},
+    {n:'Electrical Machines — DC, Induction, Synchronous',w:'high',notes:[
+      {title:'DC Machines — Motor & Generator Notes',src:'Chapman Electric Machinery',url:'https://amazon.in'},
+      {title:'Induction Motor Full Chapter Notes',src:'Made Easy',url:'https://madeeasy.in'},
+      {title:'Synchronous Machines — Notes + Phasor Diagrams',src:'NPTEL',url:'https://nptel.ac.in'}]},
+    {n:'Power Systems — Generation, Transmission, Protection',w:'high',notes:[
+      {title:'Power System Analysis Notes',src:'Nagrath & Kothari',url:'https://amazon.in'},
+      {title:'Transmission Lines & Distribution Notes',src:'Made Easy',url:'https://madeeasy.in'},
+      {title:'Protective Relaying Complete Notes',src:'Ravindranath & Chander',url:'https://amazon.in'}]},
+    {n:'Control Systems — Classical & Modern',w:'med',notes:[
+      {title:'Control Systems Full Notes — Bode, Root Locus',src:'Made Easy',url:'https://madeeasy.in'},
+      {title:'State Space & Modern Control Notes',src:'Ogata Modern Control',url:'https://amazon.in'}]},
+    {n:'Power Electronics — Converters & Inverters',w:'med',notes:[
+      {title:'Power Electronics Complete Notes',src:'PS Bimbhra',url:'https://amazon.in'},
+      {title:'Thyristor, MOSFET & IGBT Circuits',src:'Made Easy',url:'https://madeeasy.in'}]},
+    {n:'Electromagnetic Field Theory',w:'med',notes:[
+      {title:'EMF Theory — Maxwell Equations Notes',src:'Hayt & Buck',url:'https://amazon.in'},
+      {title:'EMFT Short Notes + Problems',src:'GATE Academy',url:'https://gateacademy.co.in'}]},
+    {n:'Measurements & Instrumentation',w:'low',notes:[
+      {title:'Electrical Measurements Notes',src:'AK Sawhney',url:'https://amazon.in'}]},
+    {n:'High Voltage Engineering & Switchgear',w:'low',notes:[
+      {title:'HV Engineering Notes',src:'Naidu & Kamaraju',url:'https://amazon.in'}]}
+  ],
+  pyqs:[
+    {yr:'2024',q:32,title:'GATE 2024 EE — Full Paper with Solutions',tags:['solved','detailed'],url:'https://gate.iit.ac.in'},
+    {yr:'2023',q:30,title:'GATE 2023 EE Chapterwise PYQs',tags:['chapterwise','EE'],url:'https://gate.iit.ac.in'},
+    {yr:'2022',q:35,title:'GATE 2022 EE — Power Systems Focus',tags:['power systems','circuits'],url:'https://gate.iit.ac.in'},
+    {yr:'2015-21',q:200,title:'7-Year EE Chapterwise Compilation',tags:['mega','topicwise'],url:'https://pyqbank.com'},
+    {yr:'Univ PYQ',q:50,title:'Anna University / VTU EE Question Bank',tags:['university','semester'],url:'https://google.com/search?q=Electrical+Engineering+university+PYQ+question+bank'}
+  ],
+  youtube:[
+    {title:'Electrical Engineering Full Course — B.Tech',channel:'NPTEL',topic:'Full Syllabus',dur:'200+ hrs',id:'ee_nptel',url:'https://youtube.com/results?search_query=NPTEL+Electrical+Engineering'},
+    {title:'Electrical Machines — DC, AC, Synchronous',channel:'Ravindrababu Ravula',topic:'Machines',dur:'40 hrs',id:'ee_mach',url:'https://youtube.com/results?search_query=Electrical+Machines+lecture+series'},
+    {title:'Power Systems Complete Lectures',channel:'NPTEL IIT Kharagpur',topic:'Power Systems',dur:'45 hrs',id:'ee_ps',url:'https://youtube.com/results?search_query=NPTEL+Power+Systems+complete'},
+    {title:'Control Systems — Bode, Root Locus, State Space',channel:'Neso Academy',topic:'Control Systems',dur:'30 hrs',id:'ee_cs',url:'https://youtube.com/@nesoacademy'},
+    {title:'Power Electronics — All Converters',channel:'Made Easy',topic:'Power Electronics',dur:'25 hrs',id:'ee_pe',url:'https://youtube.com/results?search_query=Power+Electronics+complete+lecture'},
+    {title:'Circuit Theory — Network Analysis Deep Dive',channel:'Gate Smashers',topic:'Circuit Theory',dur:'20 hrs',id:'ee_ct',url:'https://youtube.com/@GateSmashers'}
+  ]
+};
+
+SR['BTech']['Electrical & Instrumentation Engineering'] = {
+  chapters:[
+    {n:'Process Instrumentation & Transducers',w:'high',notes:[
+      {title:'Transducers & Sensors Complete Notes',src:'AK Sawhney',url:'https://amazon.in'},
+      {title:'Process Variables — Pressure, Flow, Level, Temp',src:'Made Easy',url:'https://madeeasy.in'},
+      {title:'Instrumentation System Design Notes',src:'NPTEL',url:'https://nptel.ac.in'}]},
+    {n:'Control Systems — PID, Digital, Adaptive',w:'high',notes:[
+      {title:'PID Controller Design & Tuning Notes',src:'Ogata Modern Control',url:'https://amazon.in'},
+      {title:'Digital Control Systems — Z-Transform Notes',src:'Made Easy',url:'https://madeeasy.in'},
+      {title:'Adaptive & Robust Control Notes',src:'NPTEL IIT',url:'https://nptel.ac.in'}]},
+    {n:'Industrial Automation — PLC & SCADA',w:'high',notes:[
+      {title:'PLC Programming — Ladder Logic Complete Notes',src:'Siemens Training',url:'https://siemens.com'},
+      {title:'SCADA & DCS Systems Notes',src:'Industry Standard',url:'https://google.com/search?q=SCADA+DCS+lecture+notes'},
+      {title:'Industrial Automation Full Notes',src:'NPTEL',url:'https://nptel.ac.in'}]},
+    {n:'Electrical Machines & Drives',w:'med',notes:[
+      {title:'Electric Drives — Speed Control Notes',src:'PS Bimbhra',url:'https://amazon.in'},
+      {title:'Variable Frequency Drives Notes',src:'Made Easy',url:'https://madeeasy.in'}]},
+    {n:'Signal Conditioning & Data Acquisition',w:'med',notes:[
+      {title:'Signal Conditioning Circuits Notes',src:'AK Sawhney',url:'https://amazon.in'},
+      {title:'DAQ Systems & ADC/DAC Notes',src:'NPTEL',url:'https://nptel.ac.in'}]},
+    {n:'Power Electronics for Drive Systems',w:'med',notes:[
+      {title:'Power Electronics Drives Complete Notes',src:'PS Bimbhra',url:'https://amazon.in'}]},
+    {n:'Biomedical Instrumentation',w:'low',notes:[
+      {title:'Biomedical Instrumentation Notes',src:'Cromwell',url:'https://amazon.in'}]},
+    {n:'Fibre Optic & Smart Sensors',w:'low',notes:[
+      {title:'Optical Fibre Sensors & Smart Systems',src:'NPTEL',url:'https://nptel.ac.in'}]}
+  ],
+  pyqs:[
+    {yr:'2024',q:30,title:'Instrumentation Engg GATE 2024 IN Paper',tags:['GATE IN','solved'],url:'https://gate.iit.ac.in'},
+    {yr:'2023',q:28,title:'GATE 2023 IN — Chapterwise PYQs',tags:['chapterwise','IN'],url:'https://gate.iit.ac.in'},
+    {yr:'2022',q:32,title:'GATE 2022 IN Full Paper Solutions',tags:['detailed','analysis'],url:'https://gate.iit.ac.in'},
+    {yr:'2015-21',q:190,title:'7-Year IN Branch Compilation',tags:['mega compilation','topicwise'],url:'https://pyqbank.com'},
+    {yr:'Univ PYQ',q:45,title:'EI / Instrumentation University Question Bank',tags:['semester','university'],url:'https://google.com/search?q=Instrumentation+Engineering+university+question+bank'}
+  ],
+  youtube:[
+    {title:'Instrumentation Engineering Full — GATE IN',channel:'Made Easy',topic:'Full Syllabus',dur:'150 hrs',id:'ei_gate',url:'https://youtube.com/results?search_query=GATE+Instrumentation+Engineering+complete'},
+    {title:'Process Control & PID Tuning',channel:'NPTEL',topic:'Control Systems',dur:'35 hrs',id:'ei_ctrl',url:'https://youtube.com/results?search_query=NPTEL+Process+Control+Instrumentation'},
+    {title:'PLC Programming — Siemens S7 Full Course',channel:'RealPars',topic:'PLC / SCADA',dur:'20 hrs',id:'ei_plc',url:'https://youtube.com/@realpars'},
+    {title:'Transducers & Measurement Systems',channel:'NPTEL IIT Delhi',topic:'Transducers',dur:'25 hrs',id:'ei_tr',url:'https://youtube.com/results?search_query=NPTEL+Transducers+Measurement'},
+    {title:'Electric Drives — Speed Control of Motors',channel:'NPTEL',topic:'Electric Drives',dur:'30 hrs',id:'ei_drv',url:'https://youtube.com/results?search_query=NPTEL+Electric+Drives'},
+    {title:'Industrial Automation & SCADA Crash Course',channel:'Instrumentationtools',topic:'SCADA/DCS',dur:'15 hrs',id:'ei_scada',url:'https://youtube.com/results?search_query=SCADA+industrial+automation+complete'}
+  ]
+};
+
+/* ═══════════════════
+   NAVIGATION
+═══════════════════ */
+function showView(id){
+  document.querySelectorAll('.view,.onboard-view').forEach(v=>v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function goHome(){showView('view-home');currentExam=null;currentSubject=null;currentEngDegree=null;}
+function backToExam(){if(currentExam==='Engineering'){backToEngBranches();}else if(currentExam)openExam(currentExam,true);else goHome();}
+function backToEngChooser(){showView('view-eng-chooser');}
+function backToEngBranches(){if(currentEngDegree)openEngDegree(currentEngDegree,true);else backToEngChooser();}
+
+/* Engineering Chooser */
+function openEngChooser(){
+  currentExam='Engineering'; currentEngDegree=null;
+  const pillMap={blue:'pill-blue',green:'pill-green',amber:'pill-amber',red:'pill-red'};
+  document.getElementById('degree-grid').innerHTML = Object.entries(ENG_DEGREES).map(([key,deg],di)=>{
+    const branchPreviews = deg.branches.slice(0,5).map(b=>
+      `<div class="branch-preview-item"><span class="branch-preview-icon">${b.i}</span><span>${b.n}</span><span class="branch-preview-arrow">&#8594;</span></div>`
+    ).join('');
+    const tagsHtml = (deg.tags||[]).map(t=>`<span class="degree-tag ${pillMap[t.c]||'pill-blue'}">${t.t}</span>`).join('');
+    return `<div class="degree-tile" style="animation-delay:${di*0.1}s" onclick="openEngDegree('${key}')">
+      <div class="degree-tile-header">
+        <div class="degree-badge" style="background:${deg.color}20;border:1px solid ${deg.color}55;color:${deg.color}">${deg.icon}</div>
+        <div style="flex:1">
+          <div class="degree-name">${deg.name}</div>
+          <div class="degree-full">${deg.full}</div>
+          <div class="degree-desc">${deg.desc}</div>
+          <div class="degree-meta">${tagsHtml}</div>
+        </div>
+      </div>
+      <div class="degree-branches">
+        <div class="degree-branches-label">${deg.branches.length} Branches Available</div>
+        <div class="branch-preview-list">${branchPreviews}</div>
+        ${deg.branches.length>5?`<div style="font-family:var(--mono);font-size:9px;color:var(--text3);padding:6px 0 2px">+ ${deg.branches.length-5} more branches</div>`:''}
+      </div>
+      <div class="degree-footer">
+        <span class="degree-count">${deg.stats.map(s=>s.v+' '+s.l).join(' &nbsp;·&nbsp; ')}</span>
+        <span class="degree-cta">EXPLORE &#8594;</span>
+      </div>
+    </div>`;
+  }).join('');
+  ['ail15'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=aiOpen?'HIDE AI':'CLAUDE AI';});
+  showView('view-eng-chooser');
+}
+
+/* Engineering Degree Branches */
+let chEng=[];
+function openEngDegree(degKey, fromSubject){
+  const deg=ENG_DEGREES[degKey]; if(!deg)return;
+  currentEngDegree=degKey;
+  if(!fromSubject) chEng=[];
+
+  document.getElementById('engbc').textContent='ENGINEERING // '+deg.name;
+  document.getElementById('engaisub').textContent=deg.name+' assistant';
+
+  // Hero
+  const pillMap={blue:'pill-blue',green:'pill-green',amber:'pill-amber',red:'pill-red'};
+  const pillsHtml=(deg.tags||[]).map(p=>`<span class="exam-pill ${pillMap[p.c]||'pill-blue'}">${p.t}</span>`).join('');
+  document.getElementById('eng-degree-hero').innerHTML=`
+    <div class="exam-hero-top">
+      <div class="exam-icon-big" style="background:${deg.color}20;border:1px solid ${deg.color}55;color:${deg.color}">${deg.icon}</div>
+      <div style="flex:1">
+        <div class="exam-hero-title">${deg.name} — ${deg.full}</div>
+        <div class="exam-hero-full">Engineering // ${deg.branches.length} Branches</div>
+        <div class="exam-hero-summary">${deg.desc}</div>
+        <div class="exam-pills">${pillsHtml}</div>
+      </div>
+    </div>`;
+
+  // Branch cards
+  document.getElementById('eng-branch-grid').innerHTML=deg.branches.map((sub,si)=>{
+    const topics=sub.topics.map(t=>
+      `<li class="topic-item tw-${t.w}"><span class="tdot"></span><span>${t.t}</span><span class="twbadge">${t.w.toUpperCase()}</span></li>`
+    ).join('');
+    return `<div class="subj-card" style="animation-delay:${si*0.06}s" onclick="openEngSubject('${esc(degKey)}','${esc(sub.n)}')">
+      <div class="subj-header" style="background:${sub.bg}">
+        <div class="subj-icon" style="background:${sub.bg};font-size:18px">${sub.i}</div>
+        <div><div class="subj-name">${sub.n}</div><div class="subj-marks">${sub.m}</div></div>
+      </div>
+      <div class="subj-body"><ul class="topic-list">${topics}</ul></div>
+      <div class="subj-footer">
+        <span class="subj-footer-hint">&#9670; Click to explore resources</span>
+        <button class="btn-subj-open">NOTES + PYQs + YT &#8594;</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  if(!fromSubject){
+    document.getElementById('eng-greet').textContent=`I'm your ${deg.name} guide. Click any branch to explore its core subjects, chapter notes, and curated resources.`;
+    document.getElementById('eng-quick').innerHTML=[
+      `Best branches in ${deg.name} for placements?`,
+      `${deg.name} vs ${degKey==='BTech'?'M.Tech':'B.Tech'} differences`,
+      `Top colleges for ${deg.name} in India`
+    ].map(q=>`<button class="qbtn" onclick="qaskEng('${q.replace(/'/g,"&#39;")}')">${q.split(' ').slice(0,3).join(' ').toUpperCase()}</button>`).join('');
+  }
+  document.getElementById('aip16').classList.toggle('hidden',!aiOpen);
+  document.getElementById('ail16').textContent=aiOpen?'HIDE AI':'CLAUDE AI';
+  document.getElementById('eng-branch-scroll').scrollTop=0;
+  showView('view-eng-branches');
+  updateEngDegStarBtn();
+}
+
+function openEngSubject(degKey, branchName){
+  const deg=ENG_DEGREES[degKey]; if(!deg) return;
+  const branch=deg.branches.find(b=>b.n===branchName); if(!branch) return;
+  // Use existing subject resource view — map Engineering degree key to SR lookup
+  const srKey=degKey; // 'BTech' or 'MTech'
+  currentExam='Engineering'; currentSubject=branchName;
+
+  // Build srData — use specific data if available, else fallback
+  const srData=(SR[srKey]&&SR[srKey][branchName])||getFallbackSR(degKey, branchName, branch.topics);
+
+  document.getElementById('sbc').textContent=branchName.split(' ').slice(0,3).join(' ').toUpperCase();
+  document.getElementById('back-exam-label').textContent=deg.name;
+  document.getElementById('ssub').textContent=branchName+' — '+deg.name;
+
+  document.getElementById('subj-res-hero').innerHTML=`
+    <div class="subj-res-icon" style="background:${branch.bg}">${branch.i}</div>
+    <div>
+      <div class="subj-res-title">${branchName}</div>
+      <div class="subj-res-exam">${deg.name} // ${deg.full}</div>
+      <span class="subj-res-marks">${branch.m}</span>
+    </div>`;
+
+  document.getElementById('tc-notes').textContent=srData.chapters.length;
+  document.getElementById('tc-pyq').textContent=srData.pyqs.length;
+  document.getElementById('tc-yt').textContent=srData.youtube.length;
+
+  document.getElementById('notes-list').innerHTML=buildNotesList(degKey, branchName, srData);
+
+  document.getElementById('pyq-grid').innerHTML=srData.pyqs.map(p=>`
+    <div class="pyq-card">
+      <div class="pyq-card-head"><span class="pyq-year">${esc(p.yr)}</span><span class="pyq-qs">${p.q} Questions</span></div>
+      <div class="pyq-title">${esc(p.title)}</div>
+      <div class="pyq-tags">${(p.tags||[]).map(t=>`<span class="pyq-tag">${esc(t)}</span>`).join('')}</div>
+      <a class="pyq-link" href="${esc(p.url)}" target="_blank" rel="noopener">DOWNLOAD PYQ &#8599;</a>
+    </div>`).join('');
+
+  document.getElementById('yt-grid').innerHTML=srData.youtube.map(v=>`
+    <div class="yt-card" onclick="window.open('${esc(v.url)}','_blank')">
+      <div class="yt-thumb">
+        <div class="yt-thumb-fallback">
+          <div class="yt-play-icon" style="color:#ff4c4c">&#9654;</div>
+          <span class="yt-ch-label">${esc(v.channel)}</span>
+        </div>
+        <span class="yt-duration">${esc(v.dur)}</span>
+      </div>
+      <div class="yt-info">
+        <div class="yt-title">${esc(v.title)}</div>
+        <div class="yt-meta-row"><span class="yt-channel">${esc(v.channel)}</span><span class="yt-topic-tag">${esc(v.topic)}</span></div>
+      </div>
+    </div>`).join('');
+
+  document.getElementById('sgreet').textContent=`I'm your ${branchName} tutor. Ask about core concepts, important topics, GATE syllabus, or career paths in this field.`;
+  document.getElementById('squick').innerHTML=[
+    `Key subjects in ${branchName}?`,
+    `GATE syllabus for ${branchName}`,
+    `Career scope in ${branchName}`,
+  ].map(q=>`<button class="qbtn" onclick="qask3('${q.replace(/'/g,"&#39;")}')">${q.split(' ').slice(0,4).join(' ').toUpperCase()}</button>`).join('');
+
+  swResTab('notes');
+  document.getElementById('aip3').classList.toggle('hidden',!aiOpen);
+  document.getElementById('ail3').textContent=aiOpen?'HIDE AI':'CLAUDE AI';
+  document.getElementById('subj-res-scroll').scrollTop=0;
+  showView('view-subject');
+  updateSubjStarBtn();
+
+  // Override back button on subject view to go back to Engineering branches
+  document.getElementById('back-to-exam').onclick=()=>backToEngBranches();
+}
+
+// Engineering AI chat
+function qaskEng(q){document.getElementById('ci-eng').value=q;scEng();}
+function scEng(){
+  const inp=document.getElementById('ci-eng');const m=inp.value.trim();if(!m)return;inp.value='';
+  addMsg('user',m,false,'msgsEng');chEng.push({role:'user',content:m});
+  const deg=currentEngDegree?ENG_DEGREES[currentEngDegree]:null;
+  const sys=`You are an engineering education expert. Context: ${deg?deg.name+' — '+deg.full+'. Branches: '+deg.branches.map(b=>b.n).join(', '):'Engineering degrees in India'}. Be concise and practical. Under 200 words.`;
+  sendMsg(m,chEng,'msgsEng','sb-eng',sys);
+}
+function ckEng(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();scEng();}}
+async function etEng(type){
+  const deg=currentEngDegree?ENG_DEGREES[currentEngDegree]:null;
+  const dname=deg?deg.name:'Engineering';
+  const p={scope:`Career scope, salary, and placement prospects for ${dname} in India.`,compare:`Compare the branches within ${dname} — which are best for placements, research, and government jobs?`,skills:`Core technical skills and software tools students need for ${dname}.`,colleges:`Top colleges in India for ${dname} — IITs, NITs, and deemed universities.`};
+  const el=document.getElementById('eng-tips-result');el.style.display='block';el.innerHTML='<span style="color:var(--ai2);font-family:var(--mono);font-size:10px">CLAUDE THINKING...</span>';
+  try{const r=await callClaude(`Expert engineering advisor for Indian students.`,[{role:'user',content:p[type]}]);el.innerHTML=r.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');}
+  catch(e){el.innerHTML=`<span style="color:var(--danger)">Error: ${e.message}</span>`;}
+}
+function swTabEng(t){
+  document.getElementById('pe-c').style.display=t==='chat'?'flex':'none';
+  document.getElementById('pe-t').style.display=t==='tips'?'flex':'none';
+  document.getElementById('te-c').classList.toggle('active',t==='chat');
+  document.getElementById('te-t').classList.toggle('active',t==='tips');
+}
+
+function openExam(title, fromSubject){
+  const d=ED[title]; if(!d)return;
+  currentExam=title;
+  if(!fromSubject) ch2=[];
+
+  document.getElementById('ebc').textContent=title+' // SUBJECTS';
+  document.getElementById('esub').textContent=title+' exam assistant';
+  const pillMap={blue:'pill-blue',green:'pill-green',amber:'pill-amber',red:'pill-red'};
+  const pillsHtml=(d.pills||[]).map(p=>`<span class="exam-pill ${pillMap[p.c]||'pill-blue'}">${p.t}</span>`).join('');
+  document.getElementById('exam-hero').innerHTML=`
+    <div class="exam-hero-top">
+      <div class="exam-icon-big" style="background:${d.color}20;border:1px solid ${d.color}55;color:${d.color}">${d.icon}</div>
+      <div style="flex:1">
+        <div class="exam-hero-title">${title}</div>
+        <div class="exam-hero-full">${d.full}</div>
+        <div class="exam-hero-summary">${resources.find(r=>r.title===title)?.summary||''}</div>
+        <div class="exam-pills">${pillsHtml}</div>
+      </div>
+    </div>`;
+  document.getElementById('exam-stats').innerHTML=d.stats.map(s=>
+    `<div class="estat"><div class="estat-label">${s.l}</div><div class="estat-val" style="color:${d.color}">${s.v}</div><div class="estat-sub">${s.s}</div></div>`
+  ).join('');
+  document.getElementById('subj-grid').innerHTML=d.subjects.map((sub,si)=>{
+    const topics=sub.topics.map(t=>
+      `<li class="topic-item tw-${t.w}"><span class="tdot"></span><span>${t.t}</span><span class="twbadge">${t.w.toUpperCase()}</span></li>`
+    ).join('');
+    return `<div class="subj-card" style="animation-delay:${si*0.07}s" onclick="openSubject('${esc(title)}','${esc(sub.n)}')">
+      <div class="subj-header" style="background:${sub.bg}">
+        <div class="subj-icon" style="background:${sub.bg};font-size:18px">${sub.i}</div>
+        <div><div class="subj-name">${sub.n}</div><div class="subj-marks">${sub.m}</div></div>
+      </div>
+      <div class="subj-body"><ul class="topic-list">${topics}</ul></div>
+      <div class="subj-footer">
+        <span class="subj-footer-hint">&#9670; Click to explore resources</span>
+        <button class="btn-subj-open">NOTES + PYQs + YT &#8594;</button>
+      </div>
+    </div>`;
+  }).join('');
+  if(!fromSubject){
+    document.getElementById('egreet').textContent=`I'm loaded with everything about ${title}. Click any subject to explore its chapter notes, PYQs, and YouTube lectures!`;
+    document.getElementById('equick').innerHTML=[`How long to prepare for ${title}?`,`Best books for ${title}`,`${title} exam pattern`]
+      .map(q=>`<button class="qbtn" onclick="qask2('${q.replace(/'/g,"&#39;")}')">${q.split(' ').slice(0,3).join(' ').toUpperCase()}</button>`).join('');
+  }
+  document.getElementById('aip2').classList.toggle('hidden',!aiOpen);
+  document.getElementById('ail2').textContent=aiOpen?'HIDE AI':'CLAUDE AI';
+  document.getElementById('exam-scroll').scrollTop=0;
+  showView('view-exam');
+  updateExamStarBtn();
+}
+
+/* ═══════════════════
+   SUBJECT RESOURCE VIEW
+═══════════════════ */
+let activeResTab='notes';
+
+function openSubject(examKey, subName){
+  const examData = ED[examKey]; if(!examData) return;
+  const subData = examData.subjects.find(s=>s.n===subName); if(!subData) return;
+  currentSubject = subName; ch3=[];
+
+  const srData = (SR[examKey]&&SR[examKey][subName]) || getFallbackSR(examKey, subName, subData.topics);
+
+  document.getElementById('sbc').textContent = subName.split(' ').slice(0,3).join(' ').toUpperCase();
+  document.getElementById('back-exam-label').textContent = examKey;
+  document.getElementById('ssub').textContent = subName + ' — ' + examKey;
+
+  // Hero
+  document.getElementById('subj-res-hero').innerHTML=`
+    <div class="subj-res-icon" style="background:${subData.bg}">${subData.i}</div>
+    <div>
+      <div class="subj-res-title">${subName}</div>
+      <div class="subj-res-exam">${examKey} // ${examData.full}</div>
+      <span class="subj-res-marks">${subData.m}</span>
+    </div>`;
+
+  // Tab counts
+  document.getElementById('tc-notes').textContent = srData.chapters.length;
+  document.getElementById('tc-pyq').textContent   = srData.pyqs.length;
+  document.getElementById('tc-yt').textContent    = srData.youtube.length;
+
+  // Notes — chapter accordion with star buttons
+  document.getElementById('notes-list').innerHTML = buildNotesList(examKey, subName, srData);
+
+  // PYQs grid
+  document.getElementById('pyq-grid').innerHTML = srData.pyqs.map(p=>`
+    <div class="pyq-card">
+      <div class="pyq-card-head">
+        <span class="pyq-year">${esc(p.yr)}</span>
+        <span class="pyq-qs">${p.q} Questions</span>
+      </div>
+      <div class="pyq-title">${esc(p.title)}</div>
+      <div class="pyq-tags">${(p.tags||[]).map(t=>`<span class="pyq-tag">${esc(t)}</span>`).join('')}</div>
+      <a class="pyq-link" href="${esc(p.url)}" target="_blank" rel="noopener">DOWNLOAD PYQ &#8599;</a>
+    </div>`).join('');
+
+  // YouTube grid
+  document.getElementById('yt-grid').innerHTML = srData.youtube.map(v=>`
+    <div class="yt-card" onclick="window.open('${esc(v.url)}','_blank')">
+      <div class="yt-thumb">
+        <div class="yt-thumb-fallback">
+          <div class="yt-play-icon" style="color:#ff4c4c">&#9654;</div>
+          <span class="yt-ch-label">${esc(v.channel)}</span>
+        </div>
+        <span class="yt-duration">${esc(v.dur)}</span>
+      </div>
+      <div class="yt-info">
+        <div class="yt-title">${esc(v.title)}</div>
+        <div class="yt-meta-row">
+          <span class="yt-channel">${esc(v.channel)}</span>
+          <span class="yt-topic-tag">${esc(v.topic)}</span>
+        </div>
+      </div>
+    </div>`).join('');
+
+  // AI
+  document.getElementById('sgreet').textContent=`I'm your ${subName} tutor for ${examKey}. Ask me anything — concepts, shortcuts, which chapters to prioritise, or how to tackle PYQs.`;
+  document.getElementById('squick').innerHTML=[
+    `Most important chapters in ${subName}?`,
+    `Key formulas for ${subName}`,
+    `How to study ${subName} for ${examKey}?`,
+  ].map(q=>`<button class="qbtn" onclick="qask3('${q.replace(/'/g,"&#39;")}')">${q.split(' ').slice(0,4).join(' ').toUpperCase()}</button>`).join('');
+
+  // Reset tab
+  swResTab('notes');
+  document.getElementById('aip3').classList.toggle('hidden',!aiOpen);
+  document.getElementById('ail3').textContent=aiOpen?'HIDE AI':'CLAUDE AI';
+  document.getElementById('subj-res-scroll').scrollTop=0;
+  showView('view-subject');
+  updateSubjStarBtn();
+  // Reset back button to go to exam (not engineering branches)
+  document.getElementById('back-to-exam').onclick=()=>backToExam();
+}
+
+function toggleChapter(id){
+  const el=document.getElementById(id); if(!el)return;
+  el.classList.toggle('open');
+}
+
+function swResTab(tab){
+  activeResTab=tab;
+  ['notes','pyq','yt'].forEach(t=>{
+    document.getElementById('pane-'+t).classList.toggle('active',t===tab);
+    document.getElementById('rt-'+t).classList.toggle('active',t===tab);
+  });
+}
+
+/* ═══════════════════
+   AI PANEL
+═══════════════════ */
+function toggleAI(){
+  aiOpen=!aiOpen;
+  ['aip1','aip2','aip3','aip16','aip-mr'].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.toggle('hidden',!aiOpen);});
+  const lbl=aiOpen?'HIDE AI':'CLAUDE AI';
+  ['ail1','ail2','ail3','ail15','ail16','ail-mr'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=lbl;});
+}
+function swTab1(t){
+  document.getElementById('p1c').style.display=t==='chat'?'flex':'none';
+  document.getElementById('p1a').style.display=t==='analyze'?'flex':'none';
+  document.getElementById('t1c').classList.toggle('active',t==='chat');
+  document.getElementById('t1a').classList.toggle('active',t==='analyze');
+}
+function swTab2(t){
+  document.getElementById('p2c').style.display=t==='chat'?'flex':'none';
+  document.getElementById('p2t').style.display=t==='tips'?'flex':'none';
+  document.getElementById('t2c').classList.toggle('active',t==='chat');
+  document.getElementById('t2t').classList.toggle('active',t==='tips');
+}
+function swTab3(t){
+  document.getElementById('p3c').style.display=t==='chat'?'flex':'none';
+  document.getElementById('p3t').style.display=t==='tips'?'flex':'none';
+  document.getElementById('t3c').classList.toggle('active',t==='chat');
+  document.getElementById('t3t').classList.toggle('active',t==='tips');
+}
+
+/* ═══════════════════
+   CLAUDE API
+═══════════════════ */
+async function callClaude(sys,msgs){
+  const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({model:MODEL,max_tokens:1000,system:sys,messages:msgs})});
+  if(!res.ok)throw new Error(`API ${res.status}`);
+  const d=await res.json(); return d.content.map(b=>b.text||'').join('');
+}
+function resCtx(){return resources.map((r,i)=>`${i+1}. "${r.title}" — ${r.url} | Category: ${r.category} | Tags: ${(r.tags||[]).join(', ')}`).join('\n');}
+function examCtx(t){const d=ED[t];if(!d)return '';return `Exam: ${t} — ${d.full}\nSubjects:\n${d.subjects.map(s=>`${s.n} (${s.m}): ${s.topics.map(x=>x.t).join('; ')}`).join('\n')}`;}
+function subjCtx(e,s){const d=ED[e];if(!d)return '';const sub=d.subjects.find(x=>x.n===s);if(!sub)return '';return `Exam: ${e} | Subject: ${s} (${sub.m})\nChapters:\n${sub.topics.map(t=>`- ${t.t} [${t.w} weight]`).join('\n')}`;}
+
+function addMsg(role,text,loading,boxId){
+  const box=document.getElementById(boxId||'msgs1');
+  const div=document.createElement('div');div.className=`msg ${role}`;
+  const lbl=role==='user'?'YOU //':'CLAUDE //';
+  div.innerHTML=`<span class="msg-lbl">${lbl}</span><div class="msg-bubble${loading?' loading':''}">${loading?'<span class="tdots"><span>.</span><span>.</span><span>.</span></span>':esc(text).replace(/\n/g,'<br>')}</div>`;
+  box.appendChild(div);box.scrollTop=box.scrollHeight;return div;
+}
+
+async function sendMsg(msg,history,boxId,btnId,sys){
+  const btn=document.getElementById(btnId);btn.disabled=true;
+  const ld=addMsg('ai','',true,boxId);
+  try{
+    const reply=await callClaude(sys,history.slice(-10));
+    history.push({role:'assistant',content:reply});
+    ld.querySelector('.msg-bubble').innerHTML=esc(reply).replace(/\n/g,'<br>');
+    ld.querySelector('.msg-bubble').classList.remove('loading');
+  }catch(e){ld.querySelector('.msg-bubble').innerHTML=`<span style="color:var(--danger)">ERROR: ${e.message}</span>`;ld.querySelector('.msg-bubble').classList.remove('loading');history.pop();}
+  btn.disabled=false;
+}
+
+function qask1(q){document.getElementById('ci1').value=q;sc1();}
+function sc1(){const inp=document.getElementById('ci1');const m=inp.value.trim();if(!m)return;inp.value='';addMsg('user',m,false,'msgs1');ch1.push({role:'user',content:m});sendMsg(m,ch1,'msgs1','sb1',`You are Claude, an AI study assistant. Resources:\n${resCtx()}\nBe concise. Under 200 words.`);}
+function ck1(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sc1();}}
+
+function qask2(q){document.getElementById('ci2').value=q;sc2();}
+function sc2(){const inp=document.getElementById('ci2');const m=inp.value.trim();if(!m)return;inp.value='';addMsg('user',m,false,'msgs2');ch2.push({role:'user',content:m});sendMsg(m,ch2,'msgs2','sb2',`You are an expert ${currentExam} tutor. Context:\n${examCtx(currentExam)}\nBe concise. Under 200 words.`);}
+function ck2(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sc2();}}
+
+function qask3(q){document.getElementById('ci3').value=q;sc3();}
+function sc3(){const inp=document.getElementById('ci3');const m=inp.value.trim();if(!m)return;inp.value='';addMsg('user',m,false,'msgs3');ch3.push({role:'user',content:m});sendMsg(m,ch3,'msgs3','sb3',`You are an expert tutor for ${currentSubject} in ${currentExam}. Context:\n${subjCtx(currentExam,currentSubject)}\nBe specific and concise. Under 200 words.`);}
+function ck3(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sc3();}}
+
+async function ra1(type){
+  const p={topic_map:'List main subject areas covered.',study_plan:'Create a 1-week study plan.',weak_spots:'Identify 3-5 missing areas.',quiz:'Create 5 questions based on topics.'};
+  const el=document.getElementById('ar1');el.style.display='block';el.innerHTML='<span style="color:var(--ai2);font-family:var(--mono);font-size:10px">PROCESSING...</span>';
+  try{const r=await callClaude(`Study AI. Resources:\n${resCtx()}`,[{role:'user',content:p[type]}]);el.innerHTML=r.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');}
+  catch(e){el.innerHTML=`<span style="color:var(--danger)">Error: ${e.message}</span>`;}
+}
+
+async function et(type){
+  const p={strategy:`Best prep strategy for ${currentExam}?`,books:`Top books for ${currentExam}.`,schedule:`3-month schedule for ${currentExam}.`,mistakes:`Common mistakes for ${currentExam}.`,mock:`Mock test strategy for ${currentExam}.`};
+  const el=document.getElementById('tr2');el.style.display='block';el.innerHTML='<span style="color:var(--ai2);font-family:var(--mono);font-size:10px">CLAUDE THINKING...</span>';
+  try{const r=await callClaude(`Expert ${currentExam} coach. Context:\n${examCtx(currentExam)}`,[{role:'user',content:p[type]}]);el.innerHTML=r.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');}
+  catch(e){el.innerHTML=`<span style="color:var(--danger)">Error: ${e.message}</span>`;}
+}
+
+async function sd(type){
+  const p={important:`Most important chapters in ${currentSubject} for ${currentExam}?`,formula:`Key formulas and concepts for ${currentSubject}.`,timeline:`Chapter study timeline for ${currentSubject} over 2 months.`,mistakes:`Common mistakes students make in ${currentSubject}.`};
+  const el=document.getElementById('sdr');el.style.display='block';el.innerHTML='<span style="color:var(--ai2);font-family:var(--mono);font-size:10px">CLAUDE THINKING...</span>';
+  try{const r=await callClaude(`Expert ${currentSubject} tutor for ${currentExam}. Context:\n${subjCtx(currentExam,currentSubject)}`,[{role:'user',content:p[type]}]);el.innerHTML=r.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');}
+  catch(e){el.innerHTML=`<span style="color:var(--danger)">Error: ${e.message}</span>`;}
+}
+
+async function sumCard(id,e){
+  e&&e.stopPropagation();
+  const r=resources.find(x=>x.id===id);if(!r)return;
+  const card=document.querySelector(`[data-id="${id}"]`);if(!card)return;
+  let el=card.querySelector('.card-summary');
+  if(!el){el=document.createElement('div');el.className='card-summary';card.querySelector('.card-meta').before(el);}
+  el.textContent='Claude is thinking...';el.style.color='var(--text3)';
+  try{const reply=await callClaude('Write a 1-2 sentence summary of this study resource.',[{role:'user',content:`"${r.title}" at ${r.url} | Category: ${r.category}`}]);r.summary=reply.trim();save();el.textContent=r.summary;el.style.color='';}
+  catch(e){el.textContent=`Error: ${e.message}`;el.style.color='var(--danger)';}
+}
+
+/* ═══════════════════
+   CHAPTER STARS
+   Stored in localStorage as: chapterStars = { "examKey::subjectName::chapterIndex": true }
+═══════════════════ */
+const CH_STAR_KEY = 'mctl_ch_stars_v1';
+let chapterStars = {};
+let chapterFilter = 'all'; // 'all' | 'starred'
+
+function loadChapterStars(){
+  try{ chapterStars = JSON.parse(localStorage.getItem(CH_STAR_KEY)) || {}; }
+  catch(e){ chapterStars = {}; }
+}
+
+function saveChapterStars(){
+  localStorage.setItem(CH_STAR_KEY, JSON.stringify(chapterStars));
+}
+
+function chStarKey(examKey, subName, chIndex){
+  return `${examKey}::${subName}::${chIndex}`;
+}
+
+function isChStarred(examKey, subName, chIndex){
+  return !!chapterStars[chStarKey(examKey, subName, chIndex)];
+}
+
+function toggleChStar(examKey, subName, chIndex, e){
+  e && e.stopPropagation();
+  const k = chStarKey(examKey, subName, chIndex);
+  chapterStars[k] = !chapterStars[k];
+  if(!chapterStars[k]) delete chapterStars[k];
+  saveChapterStars();
+  // Re-render the notes list in place
+  rerenderNotesList(examKey, subName);
+}
+
+function setChapterFilter(f){
+  chapterFilter = f;
+  document.querySelectorAll('.ch-filter-chip').forEach(el=>{
+    el.classList.toggle('active', el.dataset.filter===f);
+  });
+  // Re-render using current context
+  if(currentExam && currentSubject){
+    const examData = ED[currentExam]||ENG_DEGREES[currentEngDegree]?.branches;
+    // Just re-render the notes list with current srData stored in window
+    rerenderNotesList(currentExam, currentSubject);
+  }
+}
+
+// Store current srData globally so we can re-render the notes list without reloading everything
+let _currentSrData = null;
+let _currentExamKeyForChapters = null;
+let _currentSubNameForChapters = null;
+
+function rerenderNotesList(examKey, subName){
+  if(!_currentSrData) return;
+  const starredCount = _currentSrData.chapters.filter((_,ci)=>isChStarred(examKey,subName,ci)).length;
+  // Update filter chip counts
+  const starChip = document.querySelector('.ch-filter-chip[data-filter="starred"]');
+  if(starChip) starChip.textContent = `★ STARRED (${starredCount})`;
+
+  const chapters = chapterFilter === 'starred'
+    ? _currentSrData.chapters.map((ch,ci)=>({ch,ci})).filter(({ci})=>isChStarred(examKey,subName,ci))
+    : _currentSrData.chapters.map((ch,ci)=>({ch,ci}));
+
+  const notesEl = document.getElementById('notes-list');
+  if(!notesEl) return;
+
+  if(chapters.length === 0 && chapterFilter === 'starred'){
+    notesEl.innerHTML = `<div class="ch-starred-empty">
+      <span class="ch-starred-empty-icon">★</span>
+      NO STARRED CHAPTERS YET
+      <div class="ch-starred-empty-hint">Click ★ on any chapter to bookmark it</div>
+    </div>`;
+    return;
+  }
+
+  notesEl.innerHTML = chapters.map(({ch, ci})=>{
+    const notesRows = (ch.notes||[]).map(n=>`
+      <div class="res-row">
+        <div class="res-row-icon notes">&#9646;</div>
+        <div class="res-row-info"><div class="res-row-title">${esc(n.title)}</div><div class="res-row-meta">${esc(n.src)}</div></div>
+        <a class="res-row-link notes" href="${esc(n.url)}" target="_blank" rel="noopener">OPEN &#8599;</a>
+      </div>`).join('');
+    const tagCls = ch.w==='high'?'ctag-high':ch.w==='med'?'ctag-med':'ctag-low';
+    const tagLabel = ch.w==='high'?'HIGH PRIORITY':ch.w==='med'?'MEDIUM':'LOWER WEIGHT';
+    const starred = isChStarred(examKey, subName, ci);
+    const ekey = esc(examKey), skey = esc(subName);
+    return `<div class="chapter-block${starred?' ch-starred':''}" id="ch-${ci}">
+      <div class="chapter-head" onclick="toggleChapter('ch-${ci}')">
+        <span class="chapter-num">CH.${String(ci+1).padStart(2,'0')}</span>
+        <span class="chapter-name">${esc(ch.n)}</span>
+        <span class="chapter-tag ${tagCls}">${tagLabel}</span>
+        <button class="ch-star-btn${starred?' on':''}" onclick="toggleChStar('${ekey}','${skey}',${ci},event)" title="${starred?'Unstar':'Star'} this chapter">&#9733;</button>
+        <span class="chapter-arrow">&#9656;</span>
+      </div>
+      <div class="chapter-body">${notesRows}</div>
+    </div>`;
+  }).join('');
+}
+
+function buildNotesList(examKey, subName, srData){
+  _currentSrData = srData;
+  _currentExamKeyForChapters = examKey;
+  _currentSubNameForChapters = subName;
+  chapterFilter = 'all'; // reset filter when opening new subject
+
+  const starredCount = srData.chapters.filter((_,ci)=>isChStarred(examKey,subName,ci)).length;
+
+  const filterBar = `<div class="ch-filter-bar">
+    <span class="ch-filter-label">SHOW //</span>
+    <button class="ch-filter-chip active" data-filter="all" onclick="setChapterFilter('all')">ALL CHAPTERS (${srData.chapters.length})</button>
+    <button class="ch-filter-chip" data-filter="starred" onclick="setChapterFilter('starred')">★ STARRED (${starredCount})</button>
+  </div>`;
+
+  const chaptersHtml = srData.chapters.map((ch,ci)=>{
+    const notesRows = (ch.notes||[]).map(n=>`
+      <div class="res-row">
+        <div class="res-row-icon notes">&#9646;</div>
+        <div class="res-row-info"><div class="res-row-title">${esc(n.title)}</div><div class="res-row-meta">${esc(n.src)}</div></div>
+        <a class="res-row-link notes" href="${esc(n.url)}" target="_blank" rel="noopener">OPEN &#8599;</a>
+      </div>`).join('');
+    const tagCls = ch.w==='high'?'ctag-high':ch.w==='med'?'ctag-med':'ctag-low';
+    const tagLabel = ch.w==='high'?'HIGH PRIORITY':ch.w==='med'?'MEDIUM':'LOWER WEIGHT';
+    const starred = isChStarred(examKey, subName, ci);
+    const ekey = esc(examKey), skey = esc(subName);
+    return `<div class="chapter-block${starred?' ch-starred':''}" id="ch-${ci}">
+      <div class="chapter-head" onclick="toggleChapter('ch-${ci}')">
+        <span class="chapter-num">CH.${String(ci+1).padStart(2,'0')}</span>
+        <span class="chapter-name">${esc(ch.n)}</span>
+        <span class="chapter-tag ${tagCls}">${tagLabel}</span>
+        <button class="ch-star-btn${starred?' on':''}" onclick="toggleChStar('${ekey}','${skey}',${ci},event)" title="${starred?'Unstar':'Star'} this chapter">&#9733;</button>
+        <span class="chapter-arrow">&#9656;</span>
+      </div>
+      <div class="chapter-body">${notesRows}</div>
+    </div>`;
+  }).join('');
+
+  return filterBar + `<div class="chapter-list">${chaptersHtml}</div>`;
+}
+
+/* ═══════════════════
+   HOME RENDER
+═══════════════════ */
+let starredFilter = false;
+
+function toggleStarredFilter(){
+  starredFilter = !starredFilter;
+  // Clear category filter when switching to starred mode
+  if(starredFilter) activeCategory = 'All';
+  document.getElementById('starred-stat').classList.toggle('starred-active', starredFilter);
+  render();
+}
+
+function cats(){return['All',...new Set(resources.map(r=>r.category).filter(Boolean).sort())];}
+function filt(){
+  const q=(document.getElementById('search')?.value||'').toLowerCase().trim();
+  return resources.filter(r=>{
+    if(starredFilter && !r.important) return false;
+    const cok=activeCategory==='All'||r.category===activeCategory;
+    const qok=!q||r.title.toLowerCase().includes(q)||(r.category||'').toLowerCase().includes(q)||(r.tags||[]).some(t=>t.toLowerCase().includes(q));
+    return cok&&qok;
+  });
+}
+function fav(url){try{return`https://www.google.com/s2/favicons?domain=${new URL(url).hostname}&sz=32`;}catch(e){return null;}}
+function dinit(url){try{return new URL(url).hostname.replace('www.','').slice(0,2).toUpperCase();}catch(e){return'??';}}
+
+function render(){
+  const cl=cats();const list=filt();
+  document.getElementById('stat-total').textContent=resources.length;
+  document.getElementById('stat-starred').textContent=resources.filter(r=>r.important).length;
+  document.getElementById('stat-cats').textContent=cl.length-1;
+  // Hide category filter when starred mode is active
+  document.getElementById('cat-bar').innerHTML=starredFilter?'':cl.map(c=>`<button class="chip${c===activeCategory?' active':''}" onclick="setCat('${esc(c)}')">${esc(c)}</button>`).join('');
+  const q=(document.getElementById('search')?.value||'').trim();
+  if(starredFilter){
+    document.getElementById('result-label').textContent=`${list.length} STARRED RESOURCE${list.length!==1?'S':''}`;
+  } else {
+    document.getElementById('result-label').textContent=(q||activeCategory!=='All')?`${list.length} RESULT${list.length!==1?'S':''}`:`${list.length} RESOURCE${list.length!==1?'S':''}`;
+  }
+  const grid=document.getElementById('grid');
+  if(!list.length){
+    if(starredFilter){
+      grid.innerHTML=`<div class="starred-empty">
+        <span class="starred-empty-icon">&#9733;</span>
+        NO STARRED RESOURCES YET
+        <div class="starred-empty-hint">Click the &#9733; on any card to mark it as important</div>
+      </div>`;
+    } else {
+      grid.innerHTML=`<div class="empty"><span class="empty-icon">&#9634;</span>NO RESOURCES FOUND</div>`;
+    }
+    return;
+  }
+  grid.innerHTML=list.map((r,i)=>{
+    const f=fav(r.url);
+    const tags=(r.tags||[]).map(t=>`<span class="tag-pill">#${esc(t)}</span>`).join('');
+    const pad=String(i+1).padStart(3,'0');
+    const hasDet=!!ED[r.title]||(r.title==='Engineering');
+    return `<div class="card${r.important?' important':''}" data-id="${r.id}" onclick="handleClick('${r.id}','${esc(r.title)}')">
+      <span class="card-index">${pad}</span>
+      <div class="card-top">
+        <div class="fav-wrap">${f?`<img src="${esc(f)}" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="fav-fb" style="display:none">${dinit(r.url)}</span>`:`<span class="fav-fb">${dinit(r.url)}</span>`}</div>
+        <span class="card-title">${esc(r.title)}</span>
+        <button class="star-btn${r.important?' on':''}" onclick="star('${r.id}',event)">&#9733;</button>
+      </div>
+      <div class="card-url">${esc(r.url)}</div>
+      ${r.summary?`<div class="card-summary">${esc(r.summary)}</div>`:''}
+      <div class="card-meta">${r.category?`<span class="cat-badge">${esc(r.category)}</span>`:''}${tags}</div>
+      <div class="card-actions">
+        ${hasDet?`<button class="btn-explore" onclick="handleClick('${r.id}','${esc(r.title)}',event)">EXPLORE SUBJECTS &#8594;</button>`:`<a class="btn-open" href="${esc(r.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">OPEN &#8599;</a>`}
+        <button class="btn-ai-card" onclick="sumCard('${r.id}',event)">AI</button>
+        <button class="btn-del" onclick="del('${r.id}',event)">&#10005;</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function handleClick(id,title,e){
+  if(e)e.stopPropagation();
+  if(title==='Engineering'){openEngChooser();}
+  else if(ED[title])openExam(title);
+}
+function setCat(c){
+  starredFilter=false;
+  document.getElementById('starred-stat').classList.remove('starred-active');
+  activeCategory=c;
+  render();
+}
+function star(id,e){
+  e&&e.stopPropagation();
+  const r=resources.find(x=>x.id===id);
+  if(r){r.important=!r.important;save();render();}
+}
+
+/* ── Star buttons on inner pages ── */
+function updateExamStarBtn(){
+  if(!currentExam) return;
+  const r=resources.find(x=>x.title===currentExam);
+  const btn=document.getElementById('exam-star-btn');
+  const lbl=document.getElementById('exam-star-label');
+  if(!btn||!lbl) return;
+  const on=r?r.important:false;
+  btn.classList.toggle('on',on);
+  lbl.textContent=on?'STARRED':'STAR';
+}
+
+function toggleExamStar(){
+  if(!currentExam) return;
+  const r=resources.find(x=>x.title===currentExam);
+  if(r){r.important=!r.important;save();updateExamStarBtn();render();}
+}
+
+function updateEngDegStarBtn(){
+  // For engineering degree, star the "Engineering" resource card
+  const r=resources.find(x=>x.title==='Engineering');
+  const btn=document.getElementById('engdeg-star-btn');
+  const lbl=document.getElementById('engdeg-star-label');
+  if(!btn||!lbl) return;
+  const on=r?r.important:false;
+  btn.classList.toggle('on',on);
+  lbl.textContent=on?'STARRED':'STAR';
+}
+
+function toggleEngDegStar(){
+  const r=resources.find(x=>x.title==='Engineering');
+  if(r){r.important=!r.important;save();updateEngDegStarBtn();render();}
+}
+
+function updateSubjStarBtn(){
+  // Star button on subject page — stars the parent exam resource
+  if(!currentExam) return;
+  const r=resources.find(x=>x.title===currentExam);
+  const btn=document.getElementById('subj-star-btn');
+  const lbl=document.getElementById('subj-star-label');
+  if(!btn||!lbl) return;
+  const on=r?r.important:false;
+  btn.classList.toggle('on',on);
+  lbl.textContent=on?'STARRED':'STAR';
+}
+
+function toggleSubjStar(){
+  if(!currentExam) return;
+  const r=resources.find(x=>x.title===currentExam);
+  if(r){r.important=!r.important;save();updateSubjStarBtn();render();}
+}
+function del(id,e){e&&e.stopPropagation();if(!confirm('Delete this resource?'))return;resources=resources.filter(x=>x.id!==id);save();render();}
+
+/* ═══════════════════
+   MODAL
+═══════════════════ */
+function openModal(id){
+  const r=id?resources.find(x=>x.id===id):null;
+  document.getElementById('modal-root').innerHTML=`
+    <div class="modal-overlay" onclick="if(event.target===this)closeModal()">
+      <div class="modal">
+        <div class="modal-title">${r?'EDIT':'NEW'} RESOURCE</div>
+        <div style="margin-bottom:14px">
+          <div style="font-family:var(--mono);font-size:9px;color:var(--ai);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:6px">&#9670; AI AUTOFILL FROM URL</div>
+          <div class="af-row"><input class="af-inp" id="af-url" placeholder="PASTE URL — CLAUDE FILLS THE REST" value="${r?esc(r.url):''}"><button class="af-btn" id="af-btn" onclick="autofill()">FILL</button></div>
+          <div class="af-status" id="af-st"></div>
+        </div>
+        <div style="border-top:1px solid var(--border);padding-top:14px">
+          <div class="field"><label>Title</label><input id="m-ti" placeholder="Resource name" value="${r?esc(r.title):''}"></div>
+          <div class="field"><label>URL</label><input id="m-ur" placeholder="https://..." value="${r?esc(r.url):''}"></div>
+          <div class="field"><label>Category</label><input id="m-ca" placeholder="e.g. Engineering, Medical" value="${r?esc(r.category):''}"></div>
+          <div class="field"><label>Tags</label><input id="m-ta" placeholder="e.g. physics, maths" value="${r?esc((r.tags||[]).join(', ')):''}"></div>
+          <div class="field"><label>Summary</label><input id="m-su" placeholder="Brief description..." value="${r?esc(r.summary||''):''}"></div>
+        </div>
+        <div class="modal-footer"><button class="btn-cancel" onclick="closeModal()">CANCEL</button><button class="btn-save" onclick="saveRes('${r?r.id:''}')">SAVE</button></div>
+      </div>
+    </div>`;
+  setTimeout(()=>document.getElementById('af-url')?.focus(),50);
+}
+function closeModal(){document.getElementById('modal-root').innerHTML='';}
+async function autofill(){
+  const url=document.getElementById('af-url').value.trim();if(!url)return;
+  const st=document.getElementById('af-st');const btn=document.getElementById('af-btn');
+  st.className='af-status show';st.textContent='CLAUDE READING...';btn.disabled=true;
+  const full=/^https?:\/\//i.test(url)?url:'https://'+url;
+  try{
+    let domain='';try{domain=new URL(full).hostname.replace('www.','');}catch(e){}
+    const reply=await callClaude('Extract metadata. Return ONLY valid JSON: {title,category,tags(array),summary}. No markdown.',[{role:'user',content:`URL: ${full} domain: ${domain}`}]);
+    const p=JSON.parse(reply.replace(/```json|```/g,'').trim());
+    document.getElementById('m-ti').value=p.title||'';document.getElementById('m-ur').value=full;
+    document.getElementById('m-ca').value=p.category||'';document.getElementById('m-ta').value=(p.tags||[]).join(', ');
+    document.getElementById('m-su').value=p.summary||'';
+    st.style.color='var(--ai2)';st.textContent='✓ FILLED — REVIEW AND SAVE';
+  }catch(e){st.className='af-status show err';st.textContent=`ERROR: ${e.message}`;}
+  btn.disabled=false;
+}
+function saveRes(eid){
+  const title=document.getElementById('m-ti').value.trim();
+  let url=document.getElementById('m-ur').value.trim();
+  const cat=document.getElementById('m-ca').value.trim();
+  const tags=document.getElementById('m-ta').value.trim().split(',').map(t=>t.trim()).filter(Boolean);
+  const summary=document.getElementById('m-su').value.trim();
+  if(!title||!url){alert('TITLE AND URL ARE REQUIRED.');return;}
+  if(!/^https?:\/\//i.test(url))url='https://'+url;
+  if(eid){const r=resources.find(x=>x.id===eid);if(r)Object.assign(r,{title,url,category:cat,tags,summary});}
+  else resources.unshift({id:uid(),title,url,category:cat,tags,important:false,summary});
+  save();closeModal();render();
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='n'&&!e.ctrlKey&&!e.metaKey&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='TEXTAREA')openModal();
+  if(e.key==='Escape'){
+    closeModal();
+    const active=document.querySelector('.view.active,.onboard-view.active');
+    if(!active)return;
+    const vid=active.id;
+    if(vid==='view-subject'){if(currentEngDegree)backToEngBranches();else if(currentExam)backToExam();}
+    else if(vid==='view-eng-branches')backToEngChooser();
+    else if(vid==='view-eng-chooser')goHome();
+    else if(vid==='view-exam')goHome();
+    else if(vid==='view-home')goHome();
+  }
+});
+
+load();loadChapterStars();
+
+/* ══════════════════════════════════
+   ONBOARDING SYSTEM
+══════════════════════════════════ */
+const OB_KEY = 'mctl_onboard_v1';
+let obProfile = null;
+let obSelectedExam = null;
+let obSelectedBranch = null;
+let obSelectedDegree = null;
+
+function loadProfile(){ try{ obProfile=JSON.parse(localStorage.getItem(OB_KEY))||null; }catch(e){ obProfile=null; } }
+function saveProfile(){ localStorage.setItem(OB_KEY, JSON.stringify(obProfile)); }
+
+const OB_EXAMS = [
+  {key:'JEE',        icon:'⚡', name:'JEE',          cat:'Engineering Entrance', desc:'Physics · Chemistry · Maths'},
+  {key:'NEET',       icon:'🧬', name:'NEET',         cat:'Medical Entrance',     desc:'Biology · Chemistry · Physics'},
+  {key:'NDA',        icon:'🎖', name:'NDA',          cat:'Defence',              desc:'Maths · General Ability · GK'},
+  {key:'Engineering',icon:'🏗', name:'Engineering',  cat:'B.Tech / M.Tech',      desc:'Choose your branch'},
+  {key:'Medical',    icon:'🏥', name:'Medical',      cat:'Medical Admissions',   desc:'MBBS · BDS · MCC Counselling'},
+  {key:'GATE',       icon:'🔬', name:'GATE',         cat:'Postgraduate',         desc:'M.Tech · PSU Recruitment'},
+  {key:'UPSC',       icon:'🏛', name:'UPSC',         cat:'Civil Services',       desc:'IAS · IPS · IFS · IRS'},
+  {key:'MBA',        icon:'📊', name:'MBA / CAT',    cat:'Management',           desc:'CAT · XAT · IIM Admissions'},
+];
+
+function initOnboarding(){
+  document.getElementById('ob-exam-grid').innerHTML = OB_EXAMS.map(e=>`
+    <div class="onboard-exam-card" data-key="${e.key}" onclick="selectObExam('${e.key}')">
+      <div class="onboard-exam-icon">${e.icon}</div>
+      <div class="onboard-exam-name">${e.name}</div>
+      <div class="onboard-exam-cat">${e.cat}</div>
+      <div class="onboard-exam-desc">${e.desc}</div>
+    </div>`).join('');
+  setObStep(1);
+  document.querySelectorAll('.view,.onboard-view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-onboard').classList.add('active');
+}
+
+function selectObExam(key){
+  obSelectedExam=key; obSelectedBranch=null; obSelectedDegree=null;
+  document.querySelectorAll('.onboard-exam-card').forEach(c=>c.classList.toggle('selected',c.dataset.key===key));
+  document.getElementById('ob-btn-1').disabled=false;
+}
+
+function goToObStep1(){
+  setObStep(1);
+  obSelectedExam=null; obSelectedBranch=null; obSelectedDegree=null;
+  document.querySelectorAll('.onboard-exam-card').forEach(c=>c.classList.remove('selected'));
+  document.getElementById('ob-btn-1').disabled=true;
+}
+
+function goToObStep2(){
+  if(!obSelectedExam) return;
+  document.getElementById('ob-btn-2').disabled=true;
+
+  if(obSelectedExam === 'Engineering'){
+    document.getElementById('ob-step2-sub').textContent='Step 2 of 3 // Select your degree';
+    document.getElementById('ob-branch-heading').textContent='Which degree are you pursuing?';
+    document.getElementById('ob-branch-desc').textContent='Your dashboard will show only the subjects relevant to your specific degree and branch.';
+    document.getElementById('ob-branch-grid').innerHTML = Object.entries(ENG_DEGREES).map(([k,d])=>`
+      <div class="onboard-branch-card" data-key="${k}" onclick="selectObDegree('${k}')">
+        <div class="onboard-branch-icon">${d.icon}</div>
+        <div>
+          <div class="onboard-branch-name">${d.name} — ${d.full}</div>
+          <div class="onboard-branch-sub">${d.desc.split('.')[0]}</div>
+        </div>
+      </div>`).join('');
+    setObStep(2);
+  } else if(ED[obSelectedExam]?.subjects?.length > 1){
+    document.getElementById('ob-step2-sub').textContent='Step 2 of 3 // Select your focus area';
+    document.getElementById('ob-branch-heading').textContent=`Which section of ${obSelectedExam}?`;
+    document.getElementById('ob-branch-desc').textContent='Your dashboard will be built around this — chapters, PYQs, and videos front and centre.';
+    document.getElementById('ob-branch-grid').innerHTML = ED[obSelectedExam].subjects.map(s=>`
+      <div class="onboard-branch-card" data-key="${esc(s.n)}" onclick="selectObBranch('${esc(s.n)}')">
+        <div class="onboard-branch-icon">${s.i}</div>
+        <div>
+          <div class="onboard-branch-name">${s.n}</div>
+          <div class="onboard-branch-sub">${s.m}</div>
+        </div>
+      </div>`).join('');
+    setObStep(2);
+  } else {
+    obSelectedBranch = null;
+    setObStep(3);
+  }
+}
+
+function selectObDegree(degKey){
+  obSelectedDegree=degKey; obSelectedBranch=null;
+  document.querySelectorAll('#ob-branch-grid .onboard-branch-card').forEach(c=>c.classList.toggle('selected',c.dataset.key===degKey));
+  const deg=ENG_DEGREES[degKey]; if(!deg) return;
+  setTimeout(()=>{
+    document.getElementById('ob-step2-sub').textContent='Step 2 of 3 // Select your branch';
+    document.getElementById('ob-branch-heading').textContent=`${deg.name} — Which branch?`;
+    document.getElementById('ob-branch-desc').textContent='Your dashboard will show only the subjects, notes, and PYQs for this branch.';
+    document.getElementById('ob-branch-grid').innerHTML = deg.branches.map(b=>`
+      <div class="onboard-branch-card" data-key="${esc(b.n)}" onclick="selectObBranch('${esc(b.n)}')">
+        <div class="onboard-branch-icon">${b.i}</div>
+        <div>
+          <div class="onboard-branch-name">${b.n}</div>
+          <div class="onboard-branch-sub">${b.m}</div>
+        </div>
+      </div>`).join('');
+    document.getElementById('ob-btn-2').disabled=true;
+  }, 50);
+}
+
+function selectObBranch(key){
+  obSelectedBranch=key;
+  document.querySelectorAll('#ob-branch-grid .onboard-branch-card').forEach(c=>c.classList.toggle('selected',c.dataset.key===key));
+  document.getElementById('ob-btn-2').disabled=false;
+}
+
+function goToObStep3(){
+  if(obSelectedExam==='Engineering' && !obSelectedBranch) return;
+  setObStep(3);
+}
+
+function goToObStep2Back(){
+  if(obSelectedExam==='Engineering' && obSelectedDegree && obSelectedBranch){
+    obSelectedBranch=null;
+    selectObDegree(obSelectedDegree);
+    setTimeout(()=>document.querySelector(`[data-key="${obSelectedDegree}"]`)?.classList.add('selected'),60);
+  } else { goToObStep2(); }
+}
+
+function setObStep(n){
+  [1,2,3].forEach(i=>{
+    document.getElementById(`ob-step-${i}`).classList.toggle('active',i===n);
+    const dot=document.getElementById(`ob-dot-${i}`);
+    dot.classList.remove('active','done');
+    if(i<n) dot.classList.add('done');
+    else if(i===n) dot.classList.add('active');
+  });
+}
+
+function skipOnboarding(){
+  obProfile={name:'',examKey:null,branchKey:null,degreeKey:null,skipped:true};
+  saveProfile(); startApp();
+}
+
+function finishOnboarding(){
+  const name=(document.getElementById('ob-name-input')?.value||'').trim();
+  obProfile={name,examKey:obSelectedExam,branchKey:obSelectedBranch,degreeKey:obSelectedDegree,skipped:false};
+  saveProfile(); startApp();
+}
+
+function openOnboardAgain(){
+  obSelectedExam=obProfile?.examKey||null;
+  obSelectedBranch=obProfile?.branchKey||null;
+  obSelectedDegree=obProfile?.degreeKey||null;
+  initOnboarding();
+  if(obSelectedExam){
+    setTimeout(()=>{
+      document.querySelectorAll('.onboard-exam-card').forEach(c=>c.classList.toggle('selected',c.dataset.key===obSelectedExam));
+      document.getElementById('ob-btn-1').disabled=false;
+    },50);
+  }
+}
+
+/* ══════════════════════════════════
+   MY RESOURCES DASHBOARD
+══════════════════════════════════ */
+let chMR=[];
+let exploreOpen=false;
+
+function goToMyResources(){ renderMyResources(); showViewMyRes(); }
+
+function showViewMyRes(){
+  document.querySelectorAll('.view,.onboard-view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-myres').classList.add('active');
+  document.getElementById('myres-scroll').scrollTop=0;
+  window.scrollTo(0,0);
+}
+
+function getMyBranchData(){
+  const p=obProfile;
+  if(!p||!p.examKey) return null;
+  if(p.examKey==='Engineering' && p.degreeKey && p.branchKey){
+    const deg=ENG_DEGREES[p.degreeKey];
+    const branch=deg?.branches.find(b=>b.n===p.branchKey);
+    if(!branch) return null;
+    const srData=(SR[p.degreeKey]&&SR[p.degreeKey][p.branchKey])||getFallbackSR(p.degreeKey,p.branchKey,branch.topics);
+    return {branchObj:branch,examKey:p.examKey,degreeKey:p.degreeKey,srData,label:branch.n,icon:branch.i,color:'#378ADD',bg:branch.bg};
+  }
+  if(p.branchKey && ED[p.examKey]){
+    const sub=ED[p.examKey].subjects.find(s=>s.n===p.branchKey);
+    if(!sub) return null;
+    const srData=(SR[p.examKey]&&SR[p.examKey][p.branchKey])||getFallbackSR(p.examKey,p.branchKey,sub.topics);
+    return {branchObj:sub,examKey:p.examKey,degreeKey:null,srData,label:sub.n,icon:sub.i,color:ED[p.examKey].color||'#378ADD',bg:sub.bg};
+  }
+  if(ED[p.examKey]){
+    return {branchObj:null,examKey:p.examKey,degreeKey:null,srData:null,label:p.examKey,icon:ED[p.examKey].icon,color:ED[p.examKey].color,bg:'rgba(55,138,221,0.13)'};
+  }
+  return null;
+}
+
+function renderMyResources(){
+  if(!obProfile) return;
+  const p=obProfile;
+  const name=p.name||'Operator';
+  const data=getMyBranchData();
+
+  document.getElementById('myres-logo-sub').textContent=data?.label?`MY RESOURCES // ${data.label.toUpperCase().slice(0,22)}`:'MY RESOURCES';
+
+  const starredRes=resources.filter(r=>r.important);
+  const starredChs=Object.keys(chapterStars).length;
+  document.getElementById('myres-stat-starred').textContent=starredRes.length;
+  document.getElementById('myres-stat-ch').textContent=starredChs;
+  document.getElementById('myres-panel-star-count').textContent=starredRes.length;
+  document.getElementById('myres-panel-ch-count').textContent=starredChs;
+
+  document.getElementById('myres-eyebrow').innerHTML=data?.examKey
+    ?`&#9670; ${data.examKey}${data.degreeKey?' // '+data.degreeKey:''} // MY RESOURCES`
+    :'&#9670; MISSION CONTROL // MY RESOURCES';
+  document.getElementById('myres-title').textContent=`Hey ${name}.`;
+  document.getElementById('myres-subtitle').textContent=data?.label
+    ?`Your ${data.label} dashboard — notes, PYQs, and videos all in one place.`
+    :'Set up your resource to get a personalised dashboard.';
+
+  if(data){
+    document.getElementById('myres-hero-badge').innerHTML=`
+      <div class="myres-hero-badge">
+        <div class="myres-badge-icon" style="background:${data.color}20;border:1px solid ${data.color}55;color:${data.color}">${data.icon}</div>
+        <div class="myres-badge-name">${data.label.split(' ').slice(0,3).join(' ')}</div>
+      </div>`;
+  } else { document.getElementById('myres-hero-badge').innerHTML=''; }
+
+  // Subjects / chapters section
+  const subjLabel=document.getElementById('myres-subj-label');
+  if(data?.branchObj){
+    subjLabel.innerHTML=`&#9670; ${data.label.split(' ').slice(0,3).join(' ').toUpperCase()} &mdash; CHAPTERS`;
+    const topics=data.branchObj.topics||[];
+    document.getElementById('myres-subj-grid').innerHTML=topics.map((t,i)=>{
+      const dotColor=t.w==='high'?'var(--danger)':t.w==='med'?'var(--star)':'var(--ai2)';
+      return `<div class="myres-subj-card" style="animation-delay:${i*0.04}s" onclick="myResOpenChapter(${i})">
+        <span style="width:8px;height:8px;border-radius:50%;background:${dotColor};flex-shrink:0"></span>
+        <div style="flex:1;min-width:0"><div class="myres-subj-name">${esc(t.t)}</div><div class="myres-subj-marks">${t.w.toUpperCase()} PRIORITY</div></div>
+        <span class="myres-subj-arrow">&#8594;</span>
+      </div>`;
+    }).join('');
+  } else if(data?.examKey && ED[data.examKey]){
+    subjLabel.innerHTML='&#9670; MY SUBJECTS';
+    const subjects=ED[data.examKey].subjects||[];
+    document.getElementById('myres-subj-grid').innerHTML=subjects.map((s,si)=>`
+      <div class="myres-subj-card" style="animation-delay:${si*0.05}s" onclick="handleMyResSubjClick('${esc(s.n)}')">
+        <span class="myres-subj-icon">${s.i}</span>
+        <div style="flex:1;min-width:0"><div class="myres-subj-name">${esc(s.n)}</div><div class="myres-subj-marks">${s.m}</div></div>
+        <span class="myres-subj-arrow">&#8594;</span>
+      </div>`).join('');
+  } else {
+    document.getElementById('myres-subj-grid').innerHTML=`<div style="font-family:var(--mono);font-size:9px;color:var(--text3);padding:1rem 0;letter-spacing:0.1em;text-transform:uppercase">No resource selected — click Change to set up.</div>`;
+  }
+
+  // Quick access 3-col
+  const linksHead=document.getElementById('myres-links-head');
+  const quickLinksEl=document.getElementById('myres-quick-links');
+  if(data?.srData){
+    linksHead.style.display='flex';
+    const sr=data.srData;
+    quickLinksEl.innerHTML=[
+      {type:'notes',icon:'📄',label:'CHAPTER NOTES',count:sr.chapters.length,sub:`${sr.chapters.length} chapters`,cta:'VIEW NOTES →',fn:'myResOpenNotes()'},
+      {type:'pyq',  icon:'📝',label:'PYQs',          count:sr.pyqs.length,    sub:`${sr.pyqs.length} year sets`,cta:'VIEW PYQs →',fn:'myResOpenPYQ()'},
+      {type:'yt',   icon:'▶', label:'YOUTUBE',       count:sr.youtube.length, sub:`${sr.youtube.length} playlists`,cta:'VIEW VIDEOS →',fn:'myResOpenYT()'},
+    ].map(c=>`
+      <div class="myres-link-card ${c.type}" onclick="${c.fn}">
+        <div class="myres-link-card-head"><span class="myres-link-icon">${c.icon}</span><span class="myres-link-title">${c.label}</span></div>
+        <div class="myres-link-count">${c.count}</div>
+        <div class="myres-link-sub">${c.sub}</div>
+        <div class="myres-link-cta">${c.cta}</div>
+      </div>`).join('');
+  } else { linksHead.style.display='none'; quickLinksEl.innerHTML=''; }
+
+  // Starred chapters panel
+  const chStarEntries=Object.keys(chapterStars);
+  document.getElementById('myres-panel-chapters').innerHTML=chStarEntries.length
+    ?chStarEntries.slice(0,8).map(k=>{
+        const parts=k.split('::');const eKey=parts[0],sName=parts[1],ci=parseInt(parts[2]);
+        let chName='';try{const srD=(SR[eKey]&&SR[eKey][sName])||(SR['BTech']&&SR['BTech'][sName])||(SR['MTech']&&SR['MTech'][sName]);chName=srD?.chapters[ci]?.n.split('—')[0].trim()||`Chapter ${ci+1}`;}catch(e){chName=`Chapter ${ci+1}`;}
+        return `<div class="myres-panel-item" onclick="handleMyResChapterClick('${esc(eKey)}','${esc(sName)}',${ci})">
+          <span class="myres-panel-item-dot" style="background:var(--star)"></span>
+          <span class="myres-panel-item-name">${esc(chName)}</span>
+          <span class="myres-panel-item-tag ctag-low" style="font-size:8px">${esc(sName.split(' ').slice(0,2).join(' '))}</span>
+        </div>`;
+      }).join('')+(chStarEntries.length>8?`<div class="myres-panel-empty" style="padding:8px 16px;text-align:left">+${chStarEntries.length-8} more</div>`:'')
+    :`<div class="myres-panel-empty">&#9733; NO STARRED CHAPTERS<br><span style="font-size:9px;opacity:0.6">OPEN A SUBJECT &amp; STAR CHAPTERS</span></div>`;
+
+  // Starred resources panel
+  document.getElementById('myres-panel-starred').innerHTML=starredRes.length
+    ?starredRes.map(r=>{const d=ED[r.title];return `<div class="myres-panel-item" onclick="handleClick('','${esc(r.title)}')">
+        <span class="myres-panel-item-dot" style="background:${d?.color||'var(--star)'}"></span>
+        <span class="myres-panel-item-name">${esc(r.title)}</span>
+        <span class="myres-panel-item-tag ctag-med">${esc(r.category||d?.cat||'')}</span>
+      </div>`;}).join('')
+    :`<div class="myres-panel-empty">&#9733; NO STARRED RESOURCES<br><span style="font-size:9px;opacity:0.6">STAR CARDS FROM EXPLORE</span></div>`;
+
+  // AI
+  const brLabel=data?.label||'your resource';
+  document.getElementById('mr-greeting').textContent=`Hey ${name}! I'm focused on ${brLabel}. Ask me about priority chapters, study strategies, or anything you're stuck on.`;
+  document.getElementById('mr-quick').innerHTML=data?.label
+    ?[`Most important chapters in ${brLabel}`,`How to study ${brLabel} effectively`,`Key formulas for ${brLabel}`]
+       .map(q=>`<button class="qbtn" onclick="qaskMR('${q.replace(/'/g,"&#39;")}')">${q.split(' ').slice(0,4).join(' ').toUpperCase()}</button>`).join('')
+    :'';
+  document.getElementById('aip-mr').classList.toggle('hidden',!aiOpen);
+  document.getElementById('ail-mr').textContent=aiOpen?'HIDE AI':'CLAUDE AI';
+  buildExploreGrid();
+}
+
+function myResOpenNotes(){ navigateToMyBranch('notes'); }
+function myResOpenPYQ(){   navigateToMyBranch('pyq'); }
+function myResOpenYT(){    navigateToMyBranch('yt'); }
+function myResOpenChapter(ci){
+  navigateToMyBranch('notes');
+  setTimeout(()=>{const ch=document.getElementById(`ch-${ci}`);if(ch){ch.classList.add('open');ch.scrollIntoView({behavior:'smooth',block:'center'});}},350);
+}
+
+function navigateToMyBranch(tab){
+  const p=obProfile;if(!p?.examKey)return;
+  if(p.examKey==='Engineering'&&p.degreeKey&&p.branchKey) openEngSubject(p.degreeKey,p.branchKey);
+  else if(p.branchKey&&ED[p.examKey]) openSubject(p.examKey,p.branchKey);
+  else if(ED[p.examKey]){ openExam(p.examKey); return; }
+  setTimeout(()=>swResTab(tab),200);
+}
+
+function handleMyResSubjClick(subjectName){
+  const p=obProfile;if(!p?.examKey)return;
+  if(p.examKey==='Engineering'&&p.degreeKey) openEngSubject(p.degreeKey,subjectName);
+  else openSubject(p.examKey,subjectName);
+}
+
+function handleMyResChapterClick(examKey,subName,ci){
+  if(examKey==='Engineering'||examKey==='BTech'||examKey==='MTech'){
+    const degKey=examKey==='Engineering'?(obProfile?.degreeKey||'BTech'):examKey;
+    openEngSubject(degKey,subName);
+  } else { openSubject(examKey,subName); }
+  setTimeout(()=>{const ch=document.getElementById(`ch-${ci}`);if(ch){ch.classList.add('open');ch.scrollIntoView({behavior:'smooth',block:'center'});}},350);
+}
+
+function goToStarredFilter(){
+  starredFilter=true;
+  document.getElementById('starred-stat').classList.add('starred-active');
+  showView('view-home');render();
+}
+
+function buildExploreGrid(){
+  document.getElementById('explore-grid').innerHTML=resources.map((r,i)=>{
+    const d=ED[r.title];const color=d?.color||'#378ADD';const icon=d?.icon||r.title.slice(0,3);
+    return `<div class="explore-card" style="animation-delay:${i*0.04}s" onclick="handleClick('${r.id}','${esc(r.title)}')">
+      <div class="explore-card-top"><div class="explore-card-icon" style="background:${color}20;border:1px solid ${color}40;color:${color}">${icon}</div>
+        <div><div class="explore-card-title">${esc(r.title)}</div><div class="explore-card-cat">${esc(r.category||d?.cat||'')}</div></div></div>
+      <div class="explore-card-summary">${esc(r.summary||d?.full||'')}</div>
+      <div class="explore-card-cta">EXPLORE &#8594;</div>
+    </div>`;
+  }).join('');
+}
+
+function toggleExplore(){
+  exploreOpen=!exploreOpen;
+  document.getElementById('explore-toggle').classList.toggle('open',exploreOpen);
+  document.getElementById('explore-content').classList.toggle('open',exploreOpen);
+  if(exploreOpen) buildExploreGrid();
+}
+
+function qaskMR(q){document.getElementById('ci-mr').value=q;scMR();}
+function scMR(){
+  const inp=document.getElementById('ci-mr');const m=inp.value.trim();if(!m)return;inp.value='';
+  addMsg('user',m,false,'msgs-mr');chMR.push({role:'user',content:m});
+  const data=getMyBranchData();const p=obProfile;
+  const sys=`You are Claude, AI study assistant. Student: ${p?.name||'student'}. Primary resource: ${data?.label||p?.examKey||'not set'}. Be concise. Under 200 words.`;
+  sendMsg(m,chMR,'msgs-mr','sb-mr',sys);
+}
+function ckMR(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();scMR();}}
+async function raMR(type){
+  const data=getMyBranchData();const br=data?.label||'this subject';
+  const pr={
+    plan:`Create a personalised 4-week study plan for ${br}. List specific topics and daily goals.`,
+    gaps:`What are commonly neglected areas in ${br}? What should I focus on?`,
+    priority:`Top 5 highest-priority topics in ${br} for exam performance. Explain why briefly.`,
+    timeline:`How long to master ${br} from scratch? Give a realistic week-by-week breakdown.`,
+  };
+  const el=document.getElementById('mr-ar');el.style.display='block';el.innerHTML='<span style="color:var(--ai2);font-family:var(--mono);font-size:10px">CLAUDE THINKING...</span>';
+  try{const r=await callClaude(`Expert study advisor for ${br}.`,[{role:'user',content:pr[type]}]);el.innerHTML=r.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');}
+  catch(e){el.innerHTML=`<span style="color:var(--danger)">Error: ${e.message}</span>`;}
+}
+function swTabMR(t){
+  document.getElementById('pmrc').style.display=t==='chat'?'flex':'none';
+  document.getElementById('pmra').style.display=t==='analyze'?'flex':'none';
+  document.getElementById('tmrc').classList.toggle('active',t==='chat');
+  document.getElementById('tmra').classList.toggle('active',t==='analyze');
+}
+
+/* ══════════════════════════════════
+   STARTUP ROUTER
+══════════════════════════════════ */
+function startApp(){
+  load(); loadChapterStars(); loadProfile();
+  if(!obProfile || (!obProfile.examKey && !obProfile.skipped)){
+    initOnboarding();
+  } else {
+    goToMyResources();
+  }
+}
+
+function goHome(){
+  showViewMyRes(); renderMyResources();
+  currentExam=null; currentSubject=null; currentEngDegree=null;
+}
+
+startApp();
+render();
+
+
+</script>
+</body>
+</html>
